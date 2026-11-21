@@ -1,0 +1,319 @@
+{
+  "sequenceVersion": 1,
+  "sets": {
+    "joyful": {
+      "title": {
+        "en": "Joyful mysteries",
+        "vi": "Năm sự Vui"
+      },
+      "mysteries": [
+        {
+          "title": {
+            "en": "The Annunciation",
+            "vi": "Truyền tin"
+          },
+          "reference": "Luke 1:26–38",
+          "reflection": {
+            "en": "Listen with Mary to the invitation to trust God.",
+            "vi": "Cùng Đức Maria lắng nghe lời mời gọi tín thác nơi Thiên Chúa."
+          }
+        },
+        {
+          "title": {
+            "en": "The Visitation",
+            "vi": "Đức Maria thăm bà Êlisabét"
+          },
+          "reference": "Luke 1:39–56",
+          "reflection": {
+            "en": "Remember someone who may need your presence today.",
+            "vi": "Nhớ đến một người đang cần sự hiện diện của bạn hôm nay."
+          }
+        },
+        {
+          "title": {
+            "en": "The Nativity",
+            "vi": "Chúa Giêsu giáng sinh"
+          },
+          "reference": "Luke 2:1–20",
+          "reflection": {
+            "en": "Make room in your heart for Christ and for those without a home.",
+            "vi": "Mở lòng đón Chúa Kitô và nhớ đến những người không có nơi nương tựa."
+          }
+        },
+        {
+          "title": {
+            "en": "The Presentation",
+            "vi": "Dâng Chúa Giêsu trong Đền Thờ"
+          },
+          "reference": "Luke 2:22–38",
+          "reflection": {
+            "en": "Bring the people entrusted to your care before God.",
+            "vi": "Dâng lên Thiên Chúa những người bạn được trao phó để chăm sóc."
+          }
+        },
+        {
+          "title": {
+            "en": "Finding Jesus in the Temple",
+            "vi": "Tìm thấy Chúa Giêsu trong Đền Thờ"
+          },
+          "reference": "Luke 2:41–52",
+          "reflection": {
+            "en": "Stay with Mary and Joseph as they seek and find Jesus.",
+            "vi": "Cùng Đức Maria và thánh Giuse tìm kiếm và gặp lại Chúa Giêsu."
+          }
+        }
+      ]
+    },
+    "luminous": {
+      "title": {
+        "en": "Luminous mysteries",
+        "vi": "Năm sự Sáng"
+      },
+      "mysteries": [
+        {
+          "title": {
+            "en": "The Baptism in the Jordan",
+            "vi": "Chúa Giêsu chịu phép rửa"
+          },
+          "reference": "Matthew 3:13–17",
+          "reflection": {
+            "en": "Pause before the beginning of Jesus’ public ministry.",
+            "vi": "Dừng lại trước khởi đầu sứ vụ công khai của Chúa Giêsu."
+          }
+        },
+        {
+          "title": {
+            "en": "The Wedding at Cana",
+            "vi": "Tiệc cưới Cana"
+          },
+          "reference": "John 2:1–11",
+          "reflection": {
+            "en": "Notice Mary’s care for an ordinary human need.",
+            "vi": "Nhận ra sự quan tâm của Đức Maria trước một nhu cầu đời thường."
+          }
+        },
+        {
+          "title": {
+            "en": "The Proclamation of the Kingdom",
+            "vi": "Loan báo Nước Thiên Chúa"
+          },
+          "reference": "Mark 1:14–15",
+          "reflection": {
+            "en": "Consider one way to respond to the call to conversion.",
+            "vi": "Nghĩ đến một cách đáp lại lời mời gọi hoán cải."
+          }
+        },
+        {
+          "title": {
+            "en": "The Transfiguration",
+            "vi": "Chúa Giêsu biến hình"
+          },
+          "reference": "Matthew 17:1–8",
+          "reflection": {
+            "en": "Listen to the beloved Son with the disciples.",
+            "vi": "Cùng các môn đệ lắng nghe Người Con yêu dấu."
+          }
+        },
+        {
+          "title": {
+            "en": "The Institution of the Eucharist",
+            "vi": "Chúa Giêsu lập Bí tích Thánh Thể"
+          },
+          "reference": "Matthew 26:26–29",
+          "reflection": {
+            "en": "Remain with Jesus and the disciples at the table.",
+            "vi": "Ở lại với Chúa Giêsu và các môn đệ bên bàn tiệc."
+          }
+        }
+      ]
+    },
+    "sorrowful": {
+      "title": {
+        "en": "Sorrowful mysteries",
+        "vi": "Năm sự Thương"
+      },
+      "mysteries": [
+        {
+          "title": {
+            "en": "The Agony in the Garden",
+            "vi": "Chúa Giêsu cầu nguyện trong vườn"
+          },
+          "reference": "Matthew 26:36–46",
+          "reflection": {
+            "en": "Bring fear and uncertainty into prayer with Jesus.",
+            "vi": "Cùng Chúa Giêsu dâng những lo âu và điều chưa biết trong lời cầu nguyện."
+          }
+        },
+        {
+          "title": {
+            "en": "The Scourging",
+            "vi": "Chúa Giêsu chịu đánh đòn"
+          },
+          "reference": "Matthew 27:26",
+          "reflection": {
+            "en": "Remember people whose bodies bear violence or suffering.",
+            "vi": "Nhớ đến những người đang chịu bạo lực hoặc đau đớn nơi thân xác."
+          }
+        },
+        {
+          "title": {
+            "en": "The Crowning with Thorns",
+            "vi": "Chúa Giêsu chịu đội mão gai"
+          },
+          "reference": "Matthew 27:27–31",
+          "reflection": {
+            "en": "Stay beside those who are humiliated and rejected.",
+            "vi": "Ở bên những người bị sỉ nhục và khước từ."
+          }
+        },
+        {
+          "title": {
+            "en": "The Carrying of the Cross",
+            "vi": "Chúa Giêsu vác Thánh giá"
+          },
+          "reference": "Luke 23:26–32",
+          "reflection": {
+            "en": "Notice who helps to carry a burden, and whom you might help.",
+            "vi": "Nhận ra người đang giúp mang gánh nặng và người bạn có thể giúp đỡ."
+          }
+        },
+        {
+          "title": {
+            "en": "The Crucifixion",
+            "vi": "Chúa Giêsu chịu đóng đinh"
+          },
+          "reference": "Luke 23:33–46",
+          "reflection": {
+            "en": "Remain quietly at the cross, remembering those who grieve.",
+            "vi": "Thinh lặng dưới chân Thánh giá và nhớ đến những người đang tang chế."
+          }
+        }
+      ]
+    },
+    "glorious": {
+      "title": {
+        "en": "Glorious mysteries",
+        "vi": "Năm sự Mừng"
+      },
+      "mysteries": [
+        {
+          "title": {
+            "en": "The Resurrection",
+            "vi": "Chúa Giêsu sống lại"
+          },
+          "reference": "Luke 24:1–12",
+          "reflection": {
+            "en": "Bring a place of sorrow before the hope of the Resurrection.",
+            "vi": "Đặt một nỗi buồn trước niềm hy vọng Phục Sinh."
+          }
+        },
+        {
+          "title": {
+            "en": "The Ascension",
+            "vi": "Chúa Giêsu lên trời"
+          },
+          "reference": "Acts 1:6–11",
+          "reflection": {
+            "en": "Consider how to carry Christ’s love into daily life.",
+            "vi": "Nghĩ đến cách mang tình yêu của Chúa Kitô vào đời sống hằng ngày."
+          }
+        },
+        {
+          "title": {
+            "en": "The Descent of the Holy Spirit",
+            "vi": "Chúa Thánh Thần hiện xuống"
+          },
+          "reference": "Acts 2:1–13",
+          "reflection": {
+            "en": "Ask for the courage and understanding to live with others in peace.",
+            "vi": "Xin ơn can đảm và hiểu biết để sống hòa bình với mọi người."
+          }
+        },
+        {
+          "title": {
+            "en": "The Assumption of Mary",
+            "vi": "Đức Maria được đưa về trời"
+          },
+          "reference": "Luke 1:46–55 · thematic reading",
+          "reflection": {
+            "en": "Reflect on Catholic hope in Mary’s Assumption. This passage is a thematic reading, not a narration of the event.",
+            "vi": "Suy niệm niềm hy vọng Công giáo nơi việc Đức Maria được đưa về trời. Đoạn đọc gợi chủ đề, không tường thuật biến cố này."
+          }
+        },
+        {
+          "title": {
+            "en": "The Coronation of Mary",
+            "vi": "Đức Maria được tôn vinh"
+          },
+          "reference": "Revelation 12:1 · symbolic reading",
+          "reflection": {
+            "en": "Contemplate Mary’s glorification. The biblical image is symbolic, not a historical account of the Coronation.",
+            "vi": "Suy niệm việc Đức Maria được tôn vinh. Hình ảnh Kinh Thánh mang tính biểu tượng, không phải tường thuật lịch sử về việc đội triều thiên."
+          }
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "cross": {
+      "title": {
+        "en": "Sign of the Cross",
+        "vi": "Dấu Thánh giá"
+      },
+      "body": "In the name of the Father, and of the Son, and of the Holy Ghost. Amen.",
+      "pdfPage": 45
+    },
+    "creed": {
+      "title": {
+        "en": "The Apostles’ Creed",
+        "vi": "Kinh Tin Kính"
+      },
+      "body": "I believe in God, the Father Almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord: who was conceived by the Holy Ghost, born of the Virgin Mary, suffered under Pontius Pilate, was crucified; died, and was buried. He descended into hell; the third day He arose again from the dead; He ascended into heaven, sitteth at the right hand of God the Father Almighty; from thence He shall come to judge the living and the dead. I believe in the Holy Ghost, the Holy Catholic Church, the communion of Saints, the forgiveness of sins, the resurrection of the body, and the life everlasting. Amen.",
+      "pdfPage": 46
+    },
+    "father": {
+      "title": {
+        "en": "Our Father",
+        "vi": "Kinh Lạy Cha"
+      },
+      "body": "Our Father, who art in heaven, hallowed be Thy name: Thy kingdom come: Thy will be done on earth as it is in heaven. Give us this day our daily bread: and forgive us our trespasses as we forgive those who trespass against us. And lead us not into temptation: but deliver us from evil. Amen.",
+      "pdfPage": 45
+    },
+    "hail": {
+      "title": {
+        "en": "Hail Mary",
+        "vi": "Kinh Kính Mừng"
+      },
+      "body": "Hail, Mary, full of grace; the Lord is with thee: blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+      "pdfPage": 46
+    },
+    "glory": {
+      "title": {
+        "en": "Glory Be",
+        "vi": "Kinh Sáng Danh"
+      },
+      "body": "Glory be to the Father, and to the Son, and to the Holy Ghost. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+      "pdfPage": 48
+    },
+    "queen": {
+      "title": {
+        "en": "Hail, Holy Queen",
+        "vi": "Kinh Lạy Nữ Vương"
+      },
+      "body": "Hail, holy Queen, Mother of mercy; our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn, then, most gracious Advocate, thine eyes of mercy towards us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus; O clement, O pious, O sweet Virgin Mary.\n\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.",
+      "pdfPage": 91
+    }
+  },
+  "sources": {
+    "guide": [
+      "https://www.usccb.org/how-to-pray-the-rosary",
+      "https://www.vatican.va/special/rosary/documents/misteri_en.html"
+    ],
+    "prayerEdition": "A Manual of Prayers for the Use of the Catholic Laity, 1888",
+    "prayerBookSha256": "de25a84514bcbb9755de4d5be4d1439e71972339f4ad23d0a42e75948f7f05a1",
+    "rights": "Traditional English prayers transcribed from the bundled historical 1888 edition (PDF pages 45–48, 91–92); spacing and line breaks normalized. Public domain in the United States per catalog source record; local review required elsewhere. Guide labels and short reflection prompts are original Lumen editorial text, not official translations or Scripture quotations.",
+    "language": "en",
+    "reviewDate": "2026-11-18",
+    "closingNote": "This guide includes Hail Holy Queen and its response. Add the concluding collect and optional invocations from your community prayer book if desired. The flexible weekday suggestion follows Rosarium Virginis Mariae §38; no seasonal or diocesan calendar calculation is claimed."
+  }
+}

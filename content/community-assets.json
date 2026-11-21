@@ -1,0 +1,26 @@
+[
+  {
+    "file": "content/books/book-of-common-prayer-1892.pdf",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Book_of_Common_Prayer.pdf",
+    "sha256": "72f4771cd92651a29cabcc831b5038fe35b9fc50c917adf44c014696d647b938",
+    "rights": "Public-domain status documented on the source page; see content/saints.json and book catalog for attribution."
+  },
+  {
+    "file": "assets/saints/francis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Fran%C3%A7ois_d%27Assise_par_Francisco_de_Zurbaran.jpg",
+    "sha256": "39336102f564ea254d095cf7cc9e3442cc158d0bf00cd365528063e13a679701",
+    "rights": "Public-domain status documented on the source page; see content/saints.json and book catalog for attribution."
+  },
+  {
+    "file": "assets/saints/augustine.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_St_Augustine_-_WGA02709.jpg",
+    "sha256": "8a9dc0d6b115d68a572d32acb48bd57ab988095d4935520bed47c194d401cacb",
+    "rights": "Public-domain status documented on the source page; see content/saints.json and book catalog for attribution."
+  },
+  {
+    "file": "assets/saints/sergius.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_Life_of_Saint_Sergius_of_Radonesh_19c.jpg",
+    "sha256": "60454ce3797bf1315fa02e1b3b9c5b7ab7235e32026460121842afa885ee8000",
+    "rights": "Public-domain status documented on the source page; see content/saints.json and book catalog for attribution."
+  }
+]

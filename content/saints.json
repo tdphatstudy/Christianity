@@ -1,0 +1,304 @@
+[
+  {
+    "id": "francis-assisi",
+    "name": {
+      "en": "Francis of Assisi",
+      "vi": "Phanxicô Assisi"
+    },
+    "tradition": "catholic",
+    "dates": "c. 1181/1182–1226",
+    "commemoration": {
+      "en": "4 October · Roman Catholic calendar",
+      "vi": "4 tháng 10 · lịch Công giáo Rôma"
+    },
+    "theme": {
+      "en": "Simplicity & care for others",
+      "vi": "Đơn sơ và quan tâm tha nhân"
+    },
+    "story": {
+      "en": "Francis grew up in Assisi in a merchant family. After war, imprisonment and illness, his priorities changed. He embraced poverty and a life shaped by the Gospel, and gathered the community that became the Friars Minor. The Church remembers his closeness to those who were excluded and his love of creation. His story invites a small, concrete act of generosity rather than admiration from a distance.",
+      "vi": "Phanxicô lớn lên tại Assisi trong một gia đình thương nhân. Sau chiến tranh, cảnh tù đày và bệnh tật, ngài thay đổi hướng sống, chọn sự nghèo khó và đời sống theo Tin Mừng. Cộng đoàn ngài quy tụ trở thành Dòng Anh Em Hèn Mọn. Câu chuyện của ngài gợi một việc cụ thể: quan tâm và giúp đỡ người đang bị bỏ quên."
+    },
+    "source": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100127.html",
+    "image": "qrc:/assets/saints/francis.jpg",
+    "imageCredit": "Francisco de Zurbarán · Saint Francis of Assisi · Musée des Beaux-Arts de Lyon · public-domain artwork via Wikimedia Commons",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Saint_Fran%C3%A7ois_d%27Assise_par_Francisco_de_Zurbaran.jpg"
+  },
+  {
+    "id": "augustine-hippo",
+    "name": {
+      "en": "Augustine of Hippo",
+      "vi": "Augustinô thành Hippo"
+    },
+    "tradition": "shared",
+    "dates": "354–430",
+    "commemoration": {
+      "en": "28 August · Roman Catholic calendar; Orthodox calendars differ",
+      "vi": "28 tháng 8 · lịch Công giáo Rôma; lịch Chính Thống có khác biệt"
+    },
+    "theme": {
+      "en": "Seeking truth & beginning again",
+      "vi": "Tìm kiếm sự thật và bắt đầu lại"
+    },
+    "story": {
+      "en": "Augustine was born in North Africa and became a teacher of rhetoric. His long search for truth led him to baptism in Milan. Later, as bishop of Hippo, he preached, wrote and cared for his community. His Confessions presents faith as a lived journey, with questions, relationships and changes of heart. Christians across several traditions continue to study his writings.",
+      "vi": "Augustinô sinh tại Bắc Phi và từng dạy tu từ học. Hành trình tìm kiếm sự thật dẫn ngài đến phép Rửa tại Milan. Về sau, trong vai trò giám mục Hippo, ngài giảng dạy, viết sách và chăm sóc cộng đoàn. Tác phẩm Tự Thuật cho thấy đời sống đức tin có cả câu hỏi, các mối tương quan và sự hoán cải."
+    },
+    "source": "https://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080109.html",
+    "image": "qrc:/assets/saints/augustine.jpg",
+    "imageCredit": "Sandro Botticelli · Saint Augustine · public-domain artwork via Wikimedia Commons / Web Gallery of Art",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_St_Augustine_-_WGA02709.jpg"
+  },
+  {
+    "id": "sergius-radonezh",
+    "name": {
+      "en": "Sergius of Radonezh",
+      "vi": "Sergius thành Radonezh"
+    },
+    "tradition": "orthodox",
+    "dates": "c. 1314–1392",
+    "commemoration": {
+      "en": "25 September · Orthodox Church in America calendar",
+      "vi": "25 tháng 9 · lịch Orthodox Church in America"
+    },
+    "theme": {
+      "en": "Prayer & life in community",
+      "vi": "Cầu nguyện và đời sống cộng đoàn"
+    },
+    "story": {
+      "en": "Sergius is remembered in the Orthodox tradition as a monk and spiritual guide associated with the Trinity monastery near Moscow. His life is told through a tradition of monastic prayer, work and service. The icon shown here is a nineteenth-century visual retelling of his life; its scenes belong to devotional art, not contemporary photography.",
+      "vi": "Trong truyền thống Chính Thống, Sergius được nhớ đến như một đan sĩ và người hướng dẫn thiêng liêng gắn với đan viện Chúa Ba Ngôi gần Moskva. Icon thế kỷ XIX đi kèm kể lại cuộc đời ngài bằng các cảnh nghệ thuật đạo đức; đây không phải hình chụp sự kiện lịch sử."
+    },
+    "source": "https://www.oca.org/saints/lives/2026/09/25/102725-repose-of-venerable-sergius-the-wonderworker-abbot-of-radonezh",
+    "image": "qrc:/assets/saints/sergius.jpg",
+    "imageCredit": "Anonymous Russian artist · Icon of the Life of Saint Sergius · nineteenth century · public-domain artwork via Wikimedia Commons",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Icon_Life_of_Saint_Sergius_of_Radonesh_19c.jpg"
+  },
+  {
+    "id": "benedict-nursia",
+    "name": {
+      "en": "Benedict of Nursia",
+      "vi": "Biển Đức thành Nursia"
+    },
+    "tradition": "catholic",
+    "dates": "c. 480–547",
+    "theme": {
+      "en": "Prayer, work and community",
+      "vi": "Cầu nguyện, lao động và cộng đoàn"
+    },
+    "story": {
+      "en": "Benedict shaped Western monastic life through communities of prayer and work. His Rule describes a life of listening, hospitality and shared responsibility. Gregory the Great is an important early source, whose account also has a spiritual and literary purpose.",
+      "vi": "Biển Đức góp phần định hình đời sống đan tu Tây phương. Luật dòng của ngài hướng đến lắng nghe, hiếu khách và trách nhiệm chung. Tác phẩm của Grêgôriô Cả là nguồn tư liệu sớm, đồng thời mang mục đích giáo huấn thiêng liêng."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/content/benedict-xvi/en/audiences/2008/documents/hf_ben-xvi_aud_20080409.html",
+    "image": "qrc:/assets/saints/benedict-bma.jpg",
+    "imageCredit": "Sano di Pietro · Saint Benedict · about 1470 · Courtesy Birmingham Museum of Art, Gift of the Samuel H. Kress Foundation, 1961.91 · Open Content",
+    "imageSource": "https://www.artsbma.org/collection/saint-benedict/",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    },
+    "imageTitle": {
+      "en": "Saint Benedict · about 1470",
+      "vi": "Thánh Biển Đức · khoảng năm 1470"
+    },
+    "imageAlt": {
+      "en": "A tall gold-ground panel showing Saint Benedict holding a book and a bundle of rods, with a small image of Mary above.",
+      "vi": "Tranh nền vàng dáng cao: thánh Biển Đức cầm sách và bó roi; phía trên có hình Đức Maria."
+    },
+    "imageNote": {
+      "en": "Devotional painting by Sano di Pietro, made centuries after Benedict’s lifetime; not a portrait from life. The complete panel is preserved in the viewer.",
+      "vi": "Tranh đạo của Sano di Pietro được vẽ nhiều thế kỷ sau thời thánh Biển Đức; không phải chân dung vẽ trực tiếp. Trình xem giữ nguyên toàn bộ tấm tranh."
+    },
+    "imageRights": {
+      "en": "Birmingham Museum of Art Open Content: free reuse for commercial or non-commercial purposes. Credit retained; original JPEG is unchanged.",
+      "vi": "Open Content của Birmingham Museum of Art cho phép dùng miễn phí cho mục đích thương mại hoặc phi thương mại. Giữ thông tin ghi công; tệp JPEG gốc không bị sửa."
+    },
+    "imageRightsUrl": "https://www.artsbma.org/collection-resources/collections-access-policy/"
+  },
+  {
+    "id": "clare-assisi",
+    "name": {
+      "en": "Clare of Assisi",
+      "vi": "Clara Assisi"
+    },
+    "tradition": "catholic",
+    "dates": "1193–1253",
+    "theme": {
+      "en": "Courage and simplicity",
+      "vi": "Can đảm và đơn sơ"
+    },
+    "story": {
+      "en": "Clare left a wealthy family to follow a life inspired by Francis of Assisi. At San Damiano she helped form a community of women centred on prayer and poverty. She wrote a Rule to preserve this way of life.",
+      "vi": "Clara rời gia đình giàu có để chọn đời sống được gợi hứng từ Phanxicô Assisi. Tại San Damiano, ngài xây dựng cộng đoàn nữ tu sống cầu nguyện và nghèo khó, đồng thời viết Luật dòng nhằm gìn giữ linh đạo ấy."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100915.html",
+    "image": "",
+    "imageCredit": "Lumen typographic monogram; not a historical portrait.",
+    "imageSource": "",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    }
+  },
+  {
+    "id": "thomas-aquinas",
+    "name": {
+      "en": "Thomas Aquinas",
+      "vi": "Tôma Aquinô"
+    },
+    "tradition": "catholic",
+    "dates": "c. 1225–1274",
+    "theme": {
+      "en": "Faith and reason",
+      "vi": "Đức tin và lý trí"
+    },
+    "story": {
+      "en": "Thomas was a Dominican teacher and theologian. He studied with Albert the Great and taught in Paris. His writings include biblical commentaries and the Summa Theologiae; his work remains an important point of reference in Catholic theology.",
+      "vi": "Tôma là tu sĩ Đa Minh, nhà giáo và nhà thần học. Ngài học với Albertô Cả và giảng dạy tại Paris. Các tác phẩm gồm chú giải Kinh Thánh và Tổng luận Thần học, tiếp tục có vị trí quan trọng trong thần học Công giáo."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100602.html",
+    "image": "",
+    "imageCredit": "Lumen typographic monogram; not a historical portrait.",
+    "imageSource": "",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    }
+  },
+  {
+    "id": "therese-lisieux",
+    "name": {
+      "en": "Thérèse of Lisieux",
+      "vi": "Têrêsa Hài Đồng Giêsu"
+    },
+    "tradition": "catholic",
+    "dates": "1873–1897",
+    "theme": {
+      "en": "Love in ordinary life",
+      "vi": "Yêu thương trong đời thường"
+    },
+    "story": {
+      "en": "Thérèse entered the Carmel of Lisieux at fifteen. Her short life was rooted in prayer and community responsibilities. Her autobiographical writings describe a path of trust and love through small daily acts.",
+      "vi": "Têrêsa vào Dòng Cát Minh tại Lisieux lúc mười lăm tuổi. Cuộc đời ngắn ngủi của ngài gắn với cầu nguyện và bổn phận cộng đoàn. Những trang tự thuật trình bày con đường tín thác, yêu mến qua các việc nhỏ hằng ngày."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/news_services/liturgy/documents/ns_lit_doc_19101997_stherese_en.html",
+    "image": "",
+    "imageCredit": "Lumen typographic monogram; not a historical portrait.",
+    "imageSource": "",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    }
+  },
+  {
+    "id": "teresa-calcutta",
+    "name": {
+      "en": "Teresa of Calcutta",
+      "vi": "Têrêsa Calcutta"
+    },
+    "tradition": "catholic",
+    "dates": "1910–1997",
+    "theme": {
+      "en": "Care for the poorest",
+      "vi": "Chăm sóc người nghèo"
+    },
+    "story": {
+      "en": "Born in Skopje, Teresa joined the Sisters of Loreto and went to India. She later founded the Missionaries of Charity in Calcutta. Her work brought care to people facing poverty, illness and abandonment.",
+      "vi": "Sinh tại Skopje, Têrêsa gia nhập Dòng Loreto rồi đến Ấn Độ. Sau đó ngài lập Dòng Thừa Sai Bác Ái tại Calcutta để chăm sóc những người sống trong nghèo khó, bệnh tật và bị bỏ rơi."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20031019_madre-teresa_en.html",
+    "image": "",
+    "imageCredit": "Lumen typographic monogram; not a historical portrait.",
+    "imageSource": "",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    }
+  },
+  {
+    "id": "andrew-dung-lac",
+    "name": {
+      "en": "Andrew Dũng-Lạc and the Vietnamese Martyrs",
+      "vi": "Anrê Dũng-Lạc và các Thánh Tử đạo Việt Nam"
+    },
+    "tradition": "catholic",
+    "dates": "Martyrdoms: 1745–1862",
+    "theme": {
+      "en": "Witness and perseverance",
+      "vi": "Chứng tá và kiên trì"
+    },
+    "story": {
+      "en": "The group canonized in 1988 includes 117 bishops, priests, religious and lay people from Vietnam and missionary communities. Andrew Dũng-Lạc was a Vietnamese priest. Their stories preserve the memory of Christian communities living through persecution.",
+      "vi": "Nhóm được tuyên thánh năm 1988 gồm 117 giám mục, linh mục, tu sĩ và giáo dân Việt Nam cùng các nhà truyền giáo. Anrê Dũng-Lạc là linh mục người Việt. Những cuộc đời ấy lưu giữ ký ức về các cộng đoàn Kitô hữu trong thời bách hại."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19880619_martiri_vietnam_fr.html",
+    "image": "",
+    "imageCredit": "Lumen typographic monogram; not a historical portrait.",
+    "imageSource": "",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    }
+  },
+  {
+    "id": "john-paul-ii",
+    "name": {
+      "en": "John Paul II",
+      "vi": "Gioan Phaolô II"
+    },
+    "tradition": "catholic",
+    "dates": "1920–2005",
+    "theme": {
+      "en": "Vocation and service",
+      "vi": "Ơn gọi và phục vụ"
+    },
+    "story": {
+      "en": "Karol Wojtyła was born in Wadowice, Poland. During the German occupation he worked while preparing secretly for priesthood. Elected pope in 1978, he travelled widely and served until his death in 2005.",
+      "vi": "Karol Wojtyła sinh tại Wadowice, Ba Lan. Trong thời Đức chiếm đóng, ngài vừa lao động vừa âm thầm chuẩn bị làm linh mục. Được bầu làm giáo hoàng năm 1978, ngài thực hiện nhiều chuyến thăm mục vụ và phục vụ đến khi qua đời năm 2005."
+    },
+    "commemoration": {
+      "en": "Biographical profile · consult your local liturgical calendar for celebrations.",
+      "vi": "Hồ sơ tiểu sử · tra lịch phụng vụ địa phương để biết ngày cử hành."
+    },
+    "source": "https://www.vatican.va/content/john-paul-ii/en/biografia/documents/hf_jp-ii_spe_20190722_biografia.html",
+    "image": "",
+    "imageCredit": "Lumen typographic monogram; not a historical portrait.",
+    "imageSource": "",
+    "editorial": {
+      "language": "en/vi",
+      "kind": "original summary based on linked source",
+      "reviewed": "2026-11-16"
+    }
+  }
+]

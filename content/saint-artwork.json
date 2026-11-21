@@ -1,0 +1,21 @@
+[
+  {
+    "id": "benedict-bma",
+    "file": "assets/saints/benedict-bma.jpg",
+    "source": "https://www.artsbma.org/collection/saint-benedict/",
+    "download": "https://media.artsbma.org/wp-content/uploads/2025/12/10053318/1961.91_01_t03_o2.jpg",
+    "sha256": "121991c151f3b8ec74140f2c03e430b9f2dcf022964ebcff9e23511c2f6b0153",
+    "bytes": 364810,
+    "width": 857,
+    "height": 2400,
+    "artist": "Sano di Pietro",
+    "date": "about 1470",
+    "museum": "Birmingham Museum of Art",
+    "accession": "1961.91",
+    "rights": "Birmingham Museum of Art Open Content, unrestricted commercial/non-commercial reuse per collection download policy.",
+    "rightsUrl": "https://www.artsbma.org/collection-resources/collections-access-policy/",
+    "credit": "Courtesy Birmingham Museum of Art, Gift of the Samuel H. Kress Foundation, 1961.91",
+    "reviewed": "2026-11-18",
+    "changes": "None; original JPEG preserved."
+  }
+]

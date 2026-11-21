@@ -1,0 +1,42 @@
+[
+  {
+    "file": "COPYING.LGPLv2.1",
+    "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/n7.1.5/COPYING.LGPLv2.1",
+    "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+  },
+  {
+    "file": "LICENSE.md",
+    "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/n7.1.5/LICENSE.md",
+    "sha256": "cb48bf09a11f5fb576cddb0431c8f5ed0a60157a9ec942adffc13907cbe083f2"
+  },
+  {
+    "file": "ffmpeg-7.1.5-source.tar.gz",
+    "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/n7.1.5",
+    "sha256": "e3963a50831c985933e1a625ed566ec4c7adb5c012c34fa9f84438e1d61bdacc"
+  },
+  {
+    "file": "avcodec-61.dll",
+    "sha256": "52a8ba1eac8a75840f9221127b0d66dd41df60e4c65edc2470d6161bc118961c",
+    "origin": "Official Qt Multimedia 6.11.2 package; see qt-speech-source.json"
+  },
+  {
+    "file": "avformat-61.dll",
+    "sha256": "989e06efa9d1276fd1274d5d64c75c69f708a2c65bd6a3de27e3d32a1c896bad",
+    "origin": "Official Qt Multimedia 6.11.2 package; see qt-speech-source.json"
+  },
+  {
+    "file": "avutil-59.dll",
+    "sha256": "74334d14a8f4d2919011551dee6e72b885f35f623bb1dccc68603c44bf53f4af",
+    "origin": "Official Qt Multimedia 6.11.2 package; see qt-speech-source.json"
+  },
+  {
+    "file": "swresample-5.dll",
+    "sha256": "9a289d9ddd8616dc13b10d1a193b8d44613d82d344aef5232497d604e28c66a9",
+    "origin": "Official Qt Multimedia 6.11.2 package; see qt-speech-source.json"
+  },
+  {
+    "file": "swscale-8.dll",
+    "sha256": "543c0f862ebff3e6620f7ff23624b3a2de2015b2ca1696839b40d528285dc4d4",
+    "origin": "Official Qt Multimedia 6.11.2 package; see qt-speech-source.json"
+  }
+]
