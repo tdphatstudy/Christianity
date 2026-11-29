@@ -261,6 +261,7 @@
         "vi": "Dấu Thánh giá"
       },
       "body": "In the name of the Father, and of the Son, and of the Holy Ghost. Amen.",
+      "bodyVi": "Nhân danh Cha và Con và Thánh Thần. Amen.",
       "pdfPage": 45
     },
     "creed": {
@@ -269,6 +270,7 @@
         "vi": "Kinh Tin Kính"
       },
       "body": "I believe in God, the Father Almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord: who was conceived by the Holy Ghost, born of the Virgin Mary, suffered under Pontius Pilate, was crucified; died, and was buried. He descended into hell; the third day He arose again from the dead; He ascended into heaven, sitteth at the right hand of God the Father Almighty; from thence He shall come to judge the living and the dead. I believe in the Holy Ghost, the Holy Catholic Church, the communion of Saints, the forgiveness of sins, the resurrection of the body, and the life everlasting. Amen.",
+      "bodyVi": "Tôi tin kính Đức Chúa Trời là Cha phép tắc vô cùng dựng nên trời đất.\nTôi tin kính Đức Chúa Giêsu Kitô là Con Một Đức Chúa Cha cùng là Chúa chúng tôi; bởi phép Đức Chúa Thánh Thần mà Người xuống thai, sinh bởi Bà Maria đồng trinh: chịu nạn đời quan Phong-xi-ô Philatô, chịu đóng đanh trên cây Thánh-giá, chết và táng xác; xuống ngục tổ tông, ngày thứ ba bởi trong kẻ chết mà sống lại; lên trời ngự bên hữu Đức Chúa Cha phép tắc vô cùng; ngày sau bởi trời lại xuống phán xét kẻ sống và kẻ chết.\nTôi tin kính Đức Chúa Thánh Thần. Tôi tin có Hội Thánh hằng có ở khắp thế này, các thánh thông công. Tôi tin phép tha tội. Tôi tin xác loài người ngày sau sống lại. Tôi tin hằng sống vậy. Amen.",
       "pdfPage": 46
     },
     "father": {
@@ -277,6 +279,7 @@
         "vi": "Kinh Lạy Cha"
       },
       "body": "Our Father, who art in heaven, hallowed be Thy name: Thy kingdom come: Thy will be done on earth as it is in heaven. Give us this day our daily bread: and forgive us our trespasses as we forgive those who trespass against us. And lead us not into temptation: but deliver us from evil. Amen.",
+      "bodyVi": "Lạy Cha chúng con ở trên trời, chúng con nguyện danh Cha cả sáng, nước Cha trị đến, ý Cha thể hiện dưới đất cũng như trên trời. Xin Cha cho chúng con hôm nay lương thực hằng ngày và tha nợ chúng con như chúng con cũng tha kẻ có nợ chúng con. Xin chớ để chúng con sa chước cám dỗ, nhưng cứu chúng con cho khỏi sự dữ. Amen.",
       "pdfPage": 45
     },
     "hail": {
@@ -285,6 +288,7 @@
         "vi": "Kinh Kính Mừng"
       },
       "body": "Hail, Mary, full of grace; the Lord is with thee: blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+      "bodyVi": "Kính mừng Maria đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ. Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử. Amen.",
       "pdfPage": 46
     },
     "glory": {
@@ -293,6 +297,7 @@
         "vi": "Kinh Sáng Danh"
       },
       "body": "Glory be to the Father, and to the Son, and to the Holy Ghost. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+      "bodyVi": "Sáng danh Đức Chúa Cha, và Đức Chúa Con và Đức Chúa Thánh Thần. Như đã có trước vô cùng và bây giờ và hằng có và đời đời chẳng cùng. Amen.",
       "pdfPage": 48
     },
     "queen": {
@@ -301,7 +306,15 @@
         "vi": "Kinh Lạy Nữ Vương"
       },
       "body": "Hail, holy Queen, Mother of mercy; our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn, then, most gracious Advocate, thine eyes of mercy towards us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus; O clement, O pious, O sweet Virgin Mary.\n\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.",
+      "bodyVi": "Lạy Nữ Vương Mẹ nhân lành làm cho chúng con được sống, được vui, được cậy. Thân lạy Mẹ, chúng con, con cháu E-và ở chốn khách đầy, kêu đến cùng Bà; Chúng con ở nơi khóc lóc than thở kêu khấn Bà thương. Hỡi ôi! Bà là Chúa bầu chúng con, xin ghé mặt thương xem chúng con. Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu, Con lòng Bà gồm phúc lạ.\nÔi khoan thay! nhân thay! dịu thay! Thánh Maria trọn đời đồng trinh. Amen.",
       "pdfPage": 91
+    },
+    "fatima": {
+      "title": {
+        "en": "Prayer after each decade",
+        "vi": "Lời nguyện sau mỗi chục kinh"
+      },
+      "bodyVi": "Lạy Chúa Giêsu, xin tha tội chúng con, xin cứu chúng con cho khỏi sa hoả ngục, xin đem các linh hồn lên thiên đàng, nhất là những linh hồn cần thêm lòng thương xót Chúa hơn. Amen."
     }
   },
   "sources": {
@@ -313,6 +326,13 @@
     "prayerBookSha256": "de25a84514bcbb9755de4d5be4d1439e71972339f4ad23d0a42e75948f7f05a1",
     "rights": "Traditional English prayers transcribed from the bundled historical 1888 edition (PDF pages 45–48, 91–92); spacing and line breaks normalized. Public domain in the United States per catalog source record; local review required elsewhere. Guide labels and short reflection prompts are original Lumen editorial text, not official translations or Scripture quotations.",
     "language": "en",
+    "vietnamese": {
+      "title": "Kinh đọc thường ngày · Cộng đoàn Công giáo Việt Nam, Sydney (items 3, 4, 10, 11, 12, 18, 19)",
+      "url": "http://www.vietcatholicsydney.net/kinhdocthuongngay.php",
+      "retrieved": "2026-11-28",
+      "status": "Traditional wording; awaiting review by a person with pastoral authority. Community and regional variants differ.",
+      "corrections": "Item 18 prints 'lòng chương xót'; recorded here as 'lòng thương xót'. Only the closing invocation of item 3 is used for the Sign of the Cross, without its cross marks. Item 10-12 line breaks follow the source."
+    },
     "reviewDate": "2026-11-18",
     "closingNote": "This guide includes Hail Holy Queen and its response. Add the concluding collect and optional invocations from your community prayer book if desired. The flexible weekday suggestion follows Rosarium Virginis Mariae §38; no seasonal or diocesan calendar calculation is claimed."
   }

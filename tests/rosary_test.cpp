@@ -92,6 +92,40 @@ class RosaryTest : public QObject
         QVERIFY(guide.previous());
         QCOMPARE(guide.current("en")["prayerId"].toString(), QString("cross"));
     }
+    void vietnameseWordingAndReadAlongTextFollowEachStep()
+    {
+        RosaryController guide;
+        QVERIFY(guide.selectSet("joyful"));
+        QCOMPARE(guide.current("vi")["textLanguage"].toString(), QString("vi"));
+        QVERIFY(guide.current("vi")["body"].toString().startsWith(QString::fromUtf8("Nhân danh Cha")));
+        QCOMPARE(guide.current("fr")["textLanguage"].toString(), QString("en"));
+        QCOMPARE(guide.upcoming("vi")["prayerId"].toString(), QString("creed"));
+        QCOMPARE(guide.position(), 0);
+        QVERIFY(guide.goToDecade(1));
+        const auto meditation = guide.current("vi")["spoken"].toString();
+        QVERIFY(meditation.startsWith(QString::fromUtf8("Mầu nhiệm thứ hai: ")));
+        int additions = 0;
+        QVERIFY(guide.restart());
+        while (!guide.complete())
+        {
+            for (const auto &language : {QString("vi"), QString("en")})
+                QVERIFY(!guide.current(language)["spoken"].toString().isEmpty());
+            const auto step = guide.current("vi");
+            if (!step["optional"].toString().isEmpty())
+            {
+                ++additions;
+                QCOMPARE(step["prayerId"].toString(), QString("glory"));
+                QVERIFY(step["spoken"].toString().endsWith(step["optional"].toString()));
+            }
+            QVERIFY(guide.current("en")["optional"].toString().isEmpty());
+            QVERIFY(guide.advance());
+        }
+        QCOMPARE(additions, 5);
+        QVERIFY(guide.upcoming("vi").isEmpty());
+        QVERIFY(guide.goToDecade(0));
+        QVERIFY(guide.previous()); // Opening Glory Be has no after-decade addition.
+        QVERIFY(guide.current("vi")["optional"].toString().isEmpty());
+    }
     void selectingTheSuggestedSetStillSavesAnExplicitPreference()
     {
         RosaryController guide;

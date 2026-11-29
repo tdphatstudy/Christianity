@@ -38,6 +38,8 @@ class RosaryController : public QObject
     Q_INVOKABLE QVariantList sets(const QString &language) const;
     Q_INVOKABLE QVariantList mysteries(const QString &language) const;
     Q_INVOKABLE QVariantMap current(const QString &language) const;
+    // The step after the current one, so that read-along can prepare it early.
+    Q_INVOKABLE QVariantMap upcoming(const QString &language) const;
     Q_INVOKABLE bool selectSet(const QString &id);
     Q_INVOKABLE bool advance();
     Q_INVOKABLE bool previous();
@@ -47,6 +49,7 @@ class RosaryController : public QObject
     void changed();
 
   private:
+    QVariantMap describe(int position, const QString &language) const;
     bool move(int value);
     int savedPosition(const QString &id) const;
     QString selected, message;

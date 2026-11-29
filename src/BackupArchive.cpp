@@ -201,7 +201,7 @@ bool settingKey(const QString &key)
                                   "rosary/step-v1/sorrowful",
                                   "rosary/step-v1/glorious"};
     return keys.contains(key) ||
-           QRegularExpression("^speech/voice/[A-Za-z0-9-]{1,30}$").match(key).hasMatch();
+           QRegularExpression("^speech/(?:voice|curatedVoice)/[A-Za-z0-9-]{1,30}$").match(key).hasMatch();
 }
 bool validSettings(const QJsonObject &settings)
 {
@@ -215,6 +215,8 @@ bool validSettings(const QJsonObject &settings)
             return false;
         const auto key = it.key();
         const auto value = it.value();
+        if (key.startsWith("speech/curatedVoice/") && !value.isBool())
+            return false;
         if (key == "rosary/set-v1" &&
             !QStringList{"joyful", "luminous", "sorrowful", "glorious"}.contains(value.toString()))
             return false;

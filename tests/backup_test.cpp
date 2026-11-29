@@ -147,6 +147,7 @@ class BackupTest : public QObject
         QSettings settings;
         settings.setValue("speech/voice/vi", "vivos:2");
         settings.setValue("speech/volume", .5);
+        settings.setValue("speech/curatedVoice/vi", true);
         settings.setValue("rosary/set-v1", "luminous");
         settings.setValue("rosary/step-v1/luminous", 35);
         settings.setValue("rosary/step-v1/joyful", 74);
@@ -186,6 +187,7 @@ class BackupTest : public QObject
         QVERIFY(!BackupArchive::hasPending(target.path()));
         QCOMPARE(settings.value("language").toString(), QString("vi"));
         QCOMPARE(settings.value("speech/voice/vi").toString(), QString("vivos:2"));
+        QVERIFY(settings.value("speech/curatedVoice/vi").toBool());
         QCOMPARE(settings.value("rosary/set-v1").toString(), QString("luminous"));
         QCOMPARE(settings.value("rosary/step-v1/luminous").toInt(), 35);
         QCOMPARE(settings.value("rosary/step-v1/joyful").toInt(), 74);

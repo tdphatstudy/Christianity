@@ -152,8 +152,15 @@ class UiTest : public QObject
         QVERIFY(click("rosaryNext"));
         QCOMPARE(rosary.position(), 10);
         QTRY_COMPARE(rosaryFlick->property("contentY").toReal(), 0.);
+        QVERIFY(findItem("rosaryPrayerText")
+                    ->property("text")
+                    .toString()
+                    .startsWith(QString::fromUtf8("Kính mừng Maria")));
         auto *rosarySource = findItem("rosarySourceBook");
         QVERIFY(rosarySource);
+        QVERIFY(!rosarySource->isVisible()); // The 1888 book holds the English wording only.
+        store.setLanguage("en");
+        QTRY_VERIFY(rosarySource->isVisible());
         rosarySource->forceActiveFocus();
         QTRY_VERIFY(rosarySource->mapRectToItem(rosaryScroll, rosarySource->boundingRect()).top() >= 0);
         QTRY_VERIFY(rosarySource->mapRectToItem(rosaryScroll, rosarySource->boundingRect()).bottom() <=
@@ -173,6 +180,22 @@ class UiTest : public QObject
         store.setLanguage("en");
         store.setLargeText(false);
         window->resize(1280, 860);
+        // Home tiles go straight to a task, and read-along moves through the prayers.
+        QTRY_COMPARE(window->property("page").toInt(), 0);
+        QVERIFY(window->grabWindow().save(QCoreApplication::applicationDirPath() + "/home-actions.png"));
+        speech.setVolume(0);
+        QVERIFY(click("quick_rosary"));
+        QTRY_COMPARE(window->property("page").toInt(), 6);
+        QVERIFY(rosary.restart());
+        QVERIFY(click("rosaryListen"));
+        QTRY_VERIFY(speech.active());
+        QTRY_VERIFY_WITH_TIMEOUT(rosary.position() >= 1, 30000);
+        QTRY_VERIFY(speech.active());
+        QVERIFY(click("nav0"));
+        QTRY_VERIFY(!speech.active());
+        const int stoppedAt = rosary.position();
+        QTest::qWait(200);
+        QCOMPARE(rosary.position(), stoppedAt);
         QVERIFY(click("openPrayerBook"));
         QTRY_VERIFY(window->property("reading").toBool());
         QVERIFY(library.pageCount() > 600);
@@ -226,6 +249,19 @@ class UiTest : public QObject
         QVERIFY(speechDialog);
         QTRY_VERIFY(speechDialog->property("opened").toBool());
         QVERIFY(speech.canRead());
+        QVERIFY(click("previewSpeechButton"));
+        QTRY_VERIFY(speech.previewing());
+        QVERIFY(click("previewSpeechButton"));
+        QTRY_VERIFY(!speech.active());
+        QVERIFY(speechDialog->property("opened").toBool());
+        QVERIFY(click("previewSpeechButton"));
+        QTRY_VERIFY(speech.previewing());
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTRY_VERIFY(!speechDialog->property("opened").toBool());
+        QTRY_VERIFY(!speech.active());
+        QVERIFY(!speech.previewing());
+        QVERIFY(click("readAloudButton"));
+        QTRY_VERIFY(speechDialog->property("opened").toBool());
         QVERIFY(window->grabWindow().save(QCoreApplication::applicationDirPath() +
                                           "/read-aloud-config-verified.png"));
         QVERIFY(click("startSpeechButton"));
@@ -238,6 +274,14 @@ class UiTest : public QObject
             QVERIFY(click("pauseSpeechButton"));
             QTRY_VERIFY(!speech.paused());
         }
+        // Finishing a whole page turns to the following one and keeps reading.
+        speech.stop();
+        const int finishedPage = library.pageNumber();
+        emit speech.finished();
+        QTRY_COMPARE(library.pageNumber(), finishedPage + 1);
+        QTRY_VERIFY(speech.active());
+        library.setPageNumber(finishedPage);
+        QTRY_VERIFY(!speech.active());
         QVERIFY(click("nextPage"));
         QTRY_VERIFY(!speech.active());
         QVERIFY(!library.pageBookmarked());
@@ -325,6 +369,15 @@ class UiTest : public QObject
         auto *speechScroll = findItem("readAloudScroll");
         QVERIFY(sleepControl);
         QVERIFY(speechScroll);
+        auto *advanced = findItem("speechAdvancedButton");
+        QVERIFY(advanced);
+        if (!sleepControl->isVisible())
+        {
+            advanced->forceActiveFocus();
+            QTest::keyClick(window, Qt::Key_Space);
+        }
+        QTRY_VERIFY(sleepControl->isVisible());
+        QVERIFY(!window->grabWindow().isNull());
         sleepControl->forceActiveFocus();
         QTRY_VERIFY(sleepControl->mapRectToItem(speechScroll, sleepControl->boundingRect()).top() >= 0);
         QTRY_VERIFY(sleepControl->mapRectToItem(speechScroll, sleepControl->boundingRect()).bottom() <=

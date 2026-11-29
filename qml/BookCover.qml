@@ -6,6 +6,8 @@ Rectangle {
     property string bookTitle: ""
     property string subtitle: "PERSONAL LIBRARY"
     property bool warm: false
+    // Small shelf covers keep only the cross and the title.
+    readonly property bool small: width < 100
     radius: 8
     gradient: Gradient {
         GradientStop {
@@ -26,7 +28,7 @@ Rectangle {
     }
     Rectangle {
         anchors.fill: parent
-        anchors.margins: 16
+        anchors.margins: cover.small ? 8 : 16
         color: "transparent"
         radius: 2
         border.color: "#a9c4b18a"
@@ -34,14 +36,26 @@ Rectangle {
     }
     Column {
         anchors.fill: parent
-        anchors.margins: cover.width < 140 ? 18 : 26
+        anchors.margins: cover.small ? 12 : cover.width < 140 ? 18 : 26
         spacing: cover.width < 140 ? 10 : 18
-        Text {
-            textFormat: Text.PlainText
-            text: "✝"
-            color: "#ddc399"
-            font.pixelSize: cover.width < 140 ? 17 : 24
+        // Drawn rather than typed: Windows renders the cross character as a colour emoji.
+        Item {
+            readonly property int size: cover.width < 140 ? 18 : 26
+            width: size * .7
+            height: size
             anchors.horizontalCenter: parent.horizontalCenter
+            Rectangle {
+                width: 2
+                height: parent.height
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: "#ddc399"
+            }
+            Rectangle {
+                width: parent.width
+                height: 2
+                y: parent.height * .27
+                color: "#ddc399"
+            }
         }
         Text {
             textFormat: Text.PlainText
@@ -51,13 +65,14 @@ Rectangle {
             horizontalAlignment: Text.AlignHCenter
             color: "#fff9ec"
             font.family: "Georgia"
-            font.pixelSize: cover.width < 140 ? 13 : cover.width < 170 ? 16 : 22
+            font.pixelSize: cover.small ? 11 : cover.width < 140 ? 13 : cover.width < 170 ? 16 : 22
             maximumLineCount: 4
             elide: Text.ElideRight
         }
     }
     Text {
         textFormat: Text.PlainText
+        visible: !cover.small
         anchors.bottom: parent.bottom
         anchors.bottomMargin: cover.width < 140 ? 20 : 27
         anchors.horizontalCenter: parent.horizontalCenter

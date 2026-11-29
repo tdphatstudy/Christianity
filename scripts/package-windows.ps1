@@ -28,10 +28,12 @@ foreach ($codec in @('avcodec-61','avformat-61','avutil-59','swresample-5','swsc
 $neuralRoot = Join-Path $repo '.tools/neural'
 if (-not (Test-Path -LiteralPath (Join-Path $neuralRoot 'voices/manifest.json'))) { throw 'Fetch offline neural voice packs before packaging.' }
 New-Item -ItemType Directory -Force -Path (Join-Path $outputPath 'speech') | Out-Null
-foreach ($folder in @('piper','voices','notices')) {
+foreach ($folder in @('piper','voices','notices','modern')) {
     Copy-Item -LiteralPath (Join-Path $neuralRoot $folder) -Destination (Join-Path $outputPath 'speech') -Recurse -Force
 }
 Copy-Item -LiteralPath (Join-Path $neuralRoot 'sources.json') -Destination (Join-Path $outputPath 'speech') -Force
+Copy-Item -LiteralPath (Join-Path $repo 'scripts/local_speech_worker.py') -Destination (Join-Path $outputPath 'speech/modern/worker.py') -Force
+Copy-Item -LiteralPath (Join-Path $repo 'scripts/speech_prosody.py') -Destination (Join-Path $outputPath 'speech/modern/speech_prosody.py') -Force
 Copy-Item -LiteralPath (Join-Path $repo 'content/books') -Destination $outputPath -Recurse -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outputPath 'licenses') | Out-Null
 Copy-Item -LiteralPath (Join-Path $repo '.tools/pdfium/licenses') -Destination (Join-Path $outputPath 'licenses/pdfium') -Recurse -Force

@@ -1,5 +1,22 @@
 # Guided Rosary — 18 November 2026
 
+## Update 29 November: Vietnamese wording and read-along
+
+The Vietnamese interface now shows Vietnamese prayer words (`bodyVi` in
+`content/rosary.json`), copied from "Kinh đọc thường ngày" of the Vietnamese
+Catholic Community in Sydney; the user approved adding them with the source. The
+URL, retrieval date and corrections are recorded in `sources.vietnamese`. One
+apparent typo ("lòng chương xót") is recorded as "lòng thương xót". **The wording
+still awaits review by a person with pastoral authority**, and community variants
+differ. The Fatima prayer appears as an optional addition after each decade's Glory
+Be, without changing the 74-step sequence. The 1888 source-book button appears only
+with English text.
+
+"Đọc cùng tôi" says the shown prayer, advances, prepares the next one and stops
+when the user leaves the page. Statements below that no Vietnamese prayer text is
+supplied, or that nothing advances prayers, describe the 18 November version; the
+guide still never advances unless read-along is switched on.
+
 ## User task
 
 Choose a mystery set, pray at a personal pace, move through each prayer and return

@@ -472,6 +472,10 @@ void LibraryStore::findText(const QString &text)
 }
 QVariantMap LibraryStore::dailyQuote() const
 {
+    return quoteIn("en");
+}
+QVariantMap LibraryStore::quoteIn(const QString &language) const
+{
     static const QList<QPair<QString, QString>> quotes = {
         {"Give us this day our daily bread.", "The Lord’s Prayer"},
         {"Forgive us our trespasses, as we forgive those who trespass against us.", "The Lord’s Prayer"},
@@ -479,11 +483,27 @@ QVariantMap LibraryStore::dailyQuote() const
         {"Hail Mary, full of grace, the Lord is with thee.", "The Hail Mary"},
         {"Pray for us sinners, now and at the hour of our death.", "The Hail Mary"},
         {"Glory be to the Father, and to the Son, and to the Holy Ghost.", "The Glory Be"}};
-    const auto &quote = quotes[(QDate::currentDate().toJulianDay() + quoteOffset) % quotes.size()];
+    // Excerpts of the traditional prayers recorded with their source in content/rosary.json.
+    static const QList<QPair<QString, QString>> vietnamese = {
+        {"Xin Cha cho chúng con hôm nay lương thực hằng ngày.", "Kinh Lạy Cha"},
+        {"Tha nợ chúng con như chúng con cũng tha kẻ có nợ chúng con.", "Kinh Lạy Cha"},
+        {"Ý Cha thể hiện dưới đất cũng như trên trời.", "Kinh Lạy Cha"},
+        {"Kính mừng Maria đầy ơn phúc, Đức Chúa Trời ở cùng Bà.", "Kinh Kính Mừng"},
+        {"Cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử.", "Kinh Kính Mừng"},
+        {"Sáng danh Đức Chúa Cha, và Đức Chúa Con và Đức Chúa Thánh Thần.", "Kinh Sáng Danh"}};
+    const auto index = (QDate::currentDate().toJulianDay() + quoteOffset) % quotes.size();
+    if (language == "vi")
+        return {{"text", vietnamese[index].first},
+                {"prayer", vietnamese[index].second},
+                {"source", "Kinh truyền thống · Cộng đoàn Công giáo Việt Nam, Sydney · chờ duyệt"},
+                {"language", "Tiếng Việt"},
+                {"locale", "vi"}};
+    const auto &quote = quotes[index];
     return {{"text", quote.first},
             {"prayer", quote.second},
             {"source", "Traditional English prayer · A Manual of Prayers (1888)"},
-            {"language", "English"}};
+            {"language", "English"},
+            {"locale", "en"}};
 }
 void LibraryStore::anotherQuote()
 {

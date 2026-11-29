@@ -1,5 +1,12 @@
 # Read aloud and reading navigation — 16 November 2026
 
+Update 29 November: whole-page reading continues to the following pages by default
+(a checkbox turns this off; selections and edited copies stop at their end). The
+sleep timer carries across pages. The voice dialog shows voice buttons, a sample
+and three paces; fine speed, volume, timer, text review and rights are under "More
+options". Current voices are in [curated voices](curated-voices.md). Where the text
+below differs, this note applies.
+
 ## Available flows
 
 - **Listen** opens voice, speed, volume and sleep-timer controls for the current PDF page. Playback continues through the page's sentence-sized segments. It does not automatically turn to the next page.
