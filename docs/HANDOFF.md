@@ -45,7 +45,8 @@ VIVOS is the Vietnamese narrator, or that Vietnamese prayer text is missing.
   and the earlier Piper/eSpeak licensing questions block public release.
 - `speech_prosody.py` has no standalone unit test.
 - Other interface languages still show English for newer screens.
-- Nothing is committed; the user has not asked for a commit.
+- This work is on branch `feat/natural-voices-and-ux`, proposed for `main` through
+  a pull request.
 
 ## Earlier — 28 November: reading rhythm and voice preview
 
