@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "wheel": {
+    "file": "korvatts-0.1.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/57/52/3a6e78c36ca25abedaaf0b991cc921c99a1009c9bb8cf7b297190627a077/korvatts-0.1.3-py3-none-any.whl",
+    "sha256": "614f72de915f79f92261aa2e5373048a6beb1624706147acf1a7d3ff0c62a645",
+    "bytes": 22827
+  },
+  "installed": {
+    "korvatts/__init__.py": "20d9ac7dcc19e9f622c7feeffaa915dc5330e5fa95db1b8fc231ef604e3b3e26",
+    "korvatts/assets.py": "597aa5db187960c3d41a8f716da203903230bd8f5d786fd280083f4180cd0779",
+    "korvatts/audio_post.py": "f3b8a749815d7418e3a323fad40d899b54a3b009a306b7e6809b60bdc4d23871",
+    "korvatts/cli.py": "872f6497cb9aa3f03b268c83216c54758ea00816ca8b956a6d5b0fb7a5434b16",
+    "korvatts/session.py": "0bba41d6c54a0356a06845aa02a716a7b06b82972fda7462d9e4ba57bceb8480",
+    "korvatts/text_processor.py": "cc3bd8727d347bdffeacd5becbfc9cdc46e23ecc465d26f7b3ee1c0006a1a42d",
+    "korvatts/tts.py": "994652ac7648c4b4e8f643117d7b2d03aa7fd97e0c1469098d72f8fd0f107244",
+    "korvatts/voice_style.py": "ace01c716172a3199f27fd983678417a2ba120428c035eb84fc30c99fcad869f",
+    "korvatts-0.1.3.dist-info/entry_points.txt": "9763c7708efd0d00e17117875e6caed4a2ae40b61469c77a8a66990c17410a4d",
+    "korvatts-0.1.3.dist-info/licenses/LICENSE": "d6d9c44e9f226cc9ce6228d1ae148d4f8cf36c396f6e0cc377cafdfa599b625e",
+    "korvatts-0.1.3.dist-info/licenses/NOTICE": "c58abc22ee390ca00f94c64398c104d6a1a7930aa34e3e6c7576ec2fcf6e1563",
+    "korvatts-0.1.3.dist-info/METADATA": "904b0962df2f7b88a632a556246dbdf45faa2856928914fc3669915930b631ae",
+    "korvatts-0.1.3.dist-info/top_level.txt": "24c20865b6f67e6a74952bf2d1a1a243af450a4027573f713b0ee5c0cea6d045",
+    "korvatts-0.1.3.dist-info/WHEEL": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1"
+  },
+  "model": {
+    "source": "https://huggingface.co/dogenthq/KorvaTTS",
+    "revision": "e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d",
+    "files": [
+      {
+        "file": "onnx/duration_predictor.onnx",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/onnx/duration_predictor.onnx",
+        "sha256": "c59dd540d003e781f55efc3f39807ad9939164a34dbc74eb05f39ab41b4632d7",
+        "bytes": 3573391
+      },
+      {
+        "file": "onnx/text_encoder.onnx",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/onnx/text_encoder.onnx",
+        "sha256": "4522eea5c39f68c101f27fc14758cc65311a4abfc64500ddf32e6d582de5daab",
+        "bytes": 35678255
+      },
+      {
+        "file": "onnx/tts.json",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/onnx/tts.json",
+        "sha256": "d9b6bd2844a45ecccfd521b2defeaf74d45ea23e8cc099b980c1e0198c7f2365",
+        "bytes": 8493
+      },
+      {
+        "file": "onnx/unicode_indexer.json",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/onnx/unicode_indexer.json",
+        "sha256": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f",
+        "bytes": 277676
+      },
+      {
+        "file": "onnx/vector_estimator.onnx",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/onnx/vector_estimator.onnx",
+        "sha256": "f7a5abb7feca5e657977781953cd30997869eb54363bdcc729e848b4c7ca2702",
+        "bytes": 256700640
+      },
+      {
+        "file": "onnx/vocoder.onnx",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/onnx/vocoder.onnx",
+        "sha256": "7d305c4cc06e9cd2ac47834d90e9b97b69df316cbda75682dd0f4c17d289324f",
+        "bytes": 101426104
+      },
+      {
+        "file": "voice_styles/huu_dat.json",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/voice_styles/huu_dat.json",
+        "sha256": "508256f14e4bd71971ba2dcde1f0c828b12ad50b1852f43f6f758728a643c112",
+        "bytes": 271469
+      },
+      {
+        "file": "voice_styles/phuong_linh.json",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/voice_styles/phuong_linh.json",
+        "sha256": "a79ea59ad370023e34f24da9e4feafb748262e0800d070f8d84f7776beef7dbb",
+        "bytes": 271332
+      },
+      {
+        "file": "voice_styles/quang_huy.json",
+        "url": "https://huggingface.co/dogenthq/KorvaTTS/resolve/e5c8c218e93c1d8daa53bfe0e62b8fbc5a5e991d/voice_styles/quang_huy.json",
+        "sha256": "f58c5ad23292b04f5d3dc4588babcd45d5e4e095e5f02fc10891764618c3f163",
+        "bytes": 271867
+      }
+    ]
+  }
+}

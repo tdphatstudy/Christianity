@@ -7,11 +7,11 @@ This file describes the current implementation rather than the intended complete
 - Eight PDF editions (8,026 pages), classified and filterable by tradition and book language. The catalog records original source URLs, publication information, language, redistribution notes, and SHA-256. These are representative works, not a complete collection for all denominations.
 - Offline PDF import, deduplication, original-page rendering, page navigation, zoom, page notes and reading-position persistence. Rendering runs through an asynchronous image provider; PDF search uses a cancellable worker.
 - PDF text selection by dragging or using the keyboard text view; colored coordinate highlights with reflections, editing/removal, page review and a library-wide list. Records are anchored to a SHA-256 edition and revalidated before drawing; a changed file is rejected on open. See [PDF highlights](pdf-highlights.md) for behavior and limits.
-- Read the current PDF page or selected passage aloud through Qt TextToSpeech, with installed-voice selection, speed/volume, pause/resume, segment navigation and a sleep timer. Reading stops on page/book/navigation changes. System voices and bundled offline Piper models are selectable, including three Vietnamese VIVOS speaker profiles with personal/non-commercial conditions. Narration uses an editable cleaned copy. See [reading and listening](read-aloud-and-navigation.md).
+- Read a PDF page, selection, daily prayer or Rosary aloud offline. Vietnamese uses three KorvaTTS voices with phrasing and pauses; other supported languages use two Supertonic 3 presets; older Piper/system engines remain fallbacks. Sample preview, three paces, speed/volume, pause/resume, segment navigation, sleep timer, continuation to following pages, one-passage look-ahead and an editable cleaned narration copy. Leaving the page stops reading. Pronunciation review beyond the user's own listening remains open. See [curated voices](curated-voices.md) and [reading and listening](read-aloud-and-navigation.md).
 - Persistent page bookmarks and a searchable, virtualized PDF contents/saved-pages dialog. Explicit empty states handle PDFs with no embedded outline. Saved links do not move an unrelated book's page when their target fails to open.
 - Weekly church/service plans entered by the user, with local next-occurrence calculation, schedule source, date checked, editing and removal. The application does not fabricate or claim to verify live parish times.
-- Ten original bilingual saint profiles with search and source links. Three have attributed historical artwork; others use explicitly identified name monograms.
-- Guided entry choices for everyday prayer, exploring faith, families, and study. A larger-interface-text preference and light/dark themes are stored locally.
+- Ten original bilingual saint profiles with search and source links. Four have attributed historical artwork; others use explicitly identified name monograms.
+- A home screen with one-tap tasks (Rosary with today's mysteries, books, church, saints), a daily prayer in Vietnamese or English with listening, and recent books. A larger-interface-text preference and light/dark themes are stored locally.
 - Reusable buttons, text fields, dropdowns, checkboxes, toggles, book covers and translucent surfaces. Dedicated reader, saints, worship and journey components replace part of the original monolithic screen.
 - A shared C++ core, isolated PDF runtime adapter, data-driven book seeding, schema migration preserving personal books/notes, and automated tests for the new behaviors.
 - Versioned full-library backup/restore, including PDF files, personal annotations, church schedules, preferences and older text/audio records. Preparation is cancellable and runs in a worker; startup replacement uses an exclusive session lock and a recovery journal. See [backup and recovery](library-backup-and-recovery.md) for the supported limits and remaining release work.
@@ -124,3 +124,19 @@ exited 0 without QML errors (`rosary-native-portable.png`). Dist was repackaged;
 executable SHA-256 is 2A092AD9D8C85471178784DA90F90570558AA8BD2842D678BE9230C0734C79CB.
 Human pastoral/usability review, approved Vietnamese prayer text and the broader
 production requirements remain open.
+
+## Reading UX and phrasing — 28 November 2026
+
+The speech queue now retains adjacent sentences within each paragraph instead of
+requesting a separate synthesis for every sentence. It preserves paragraph breaks,
+Unicode offsets and a 700-character bound. The voice dialog adds a short cancellable
+sample, three pace presets and a visible scroll indicator. A preview completing
+does not mark the document finished; closing its dialog stops an active sample.
+Compact reader windows put zoom/note controls behind Tools to leave more page space.
+
+The affected speech group passed 11 cases in 11.12 seconds; the final GUI run passed
+in 30.48 seconds. Native portable capture and direct packaged Vietnamese synthesis
+both passed with Windows-only PATH. The original VIVOS x_low model is unchanged;
+better phrase grouping is not proof of human-quality timbre. See
+[reading rhythm evidence and limitations](reading-rhythm.md). Dist was repackaged;
+the executable SHA-256 is 368986967FDC024CD07E768EE4F7F4F781D6B4B6CC13D66552FF33B9E518819F.

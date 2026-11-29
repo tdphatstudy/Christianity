@@ -67,6 +67,7 @@ class LibraryStore : public QObject
         return message;
     }
     QVariantMap dailyQuote() const;
+    Q_INVOKABLE QVariantMap quoteIn(const QString &language) const;
     Q_INVOKABLE bool importPdf(const QString &url);
     Q_INVOKABLE bool openBook(const QString &id);
     Q_INVOKABLE void savePageNote(const QString &text);

@@ -2,62 +2,95 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-GlassPanel {
+// The everyday tasks, one tap each. No mode to choose first.
+GridLayout {
     id: card
     required property var ui
-    required property var preferences
-    readonly property var ids: ["daily", "discover", "family", "study"]
-    readonly property var descriptions: ui.vi ? {
-        daily: "Tiếp tục đọc một đoạn ngắn, dành thời gian cầu nguyện và chuẩn bị cho lần đi lễ tiếp theo.",
-        discover: "Bạn có thể bắt đầu từ một cuộc đời, một câu hỏi hoặc lần đến nhà thờ đầu tiên. Không cần biết hết mọi điều trước khi bắt đầu.",
-        family: "Chọn một đoạn ngắn để đọc cùng nhau. Mỗi người có thể chia sẻ một điều biết ơn hoặc một ý nguyện, nếu muốn.",
-        study: "Đối chiếu truyền thống, ngôn ngữ và ấn bản trước khi đọc. Ghi lại nhận xét theo trang để có thể trở về đúng nguồn."
-    } : {
-        daily: "Return to a short reading, make time for prayer, and prepare for your next church visit.",
-        discover: "Begin with a life, a question, or a first visit to church. You do not need to know everything before you begin.",
-        family: "Choose a short passage to read together. Each person may share something they are grateful for or a prayer intention, if they wish.",
-        study: "Check a book's tradition, language and edition before reading. Keep page notes so you can return to the original source."
+    required property var rosary
+    required property var planner
+    required property int bookCount
+    columns: width > 860 ? 4 : width > 400 ? 2 : 1
+    rowSpacing: 14
+    columnSpacing: 14
+    function todaysMysteries() {
+        const today = rosary.sets(ui.language).find(set => set.id === rosary.suggestion());
+        return ui.words("Today: ", "Hôm nay: ") + (today ? today.title : "");
     }
-    dark: ui.storeDark
-    implicitHeight: body.implicitHeight + 36
-    ColumnLayout {
-        id: body
-        anchors.fill: parent
-        anchors.margins: 18
-        spacing: 14
-        LLabel {
-            text: card.ui.words("What would help you today?", "Hôm nay bạn muốn bắt đầu từ đâu?")
-            color: card.ui.ink
-            font.family: "Georgia"
-            font.pixelSize: 23
-            Layout.fillWidth: true
-            wrapMode: Text.Wrap
-        }
-        LCombo {
-            objectName: "journeySelector"
-            Layout.fillWidth: true
-            model: card.ui.vi ? ["Cầu nguyện hằng ngày", "Tôi đang tìm hiểu đức tin", "Đọc và cầu nguyện cùng gia đình", "Đọc sâu và tra cứu"] : ["Daily prayer", "I am exploring faith", "Read and pray as a family", "Study and research"]
-            currentIndex: Math.max(0, card.ids.indexOf(card.preferences.journey))
-            onActivated: card.preferences.journey = card.ids[currentIndex]
-        }
-        LLabel {
-            text: card.descriptions[card.preferences.journey] || card.descriptions.daily
-            color: card.ui.muted
-            Layout.fillWidth: true
-            wrapMode: Text.Wrap
-        }
-        Flow {
-            Layout.fillWidth: true
-            spacing: 8
-            LButton {
-                text: card.preferences.journey === "discover" ? card.ui.words("Explore a life", "Tìm hiểu một cuộc đời") : card.ui.words("Choose a reading", "Chọn một đoạn đọc")
-                onClicked: card.ui.page = card.preferences.journey === "discover" ? 5 : 1
+    Repeater {
+        model: [
+            {
+                key: "rosary",
+                page: 6,
+                icon: "rosary",
+                title: card.ui.words("Pray the Rosary", "Lần chuỗi Mân Côi"),
+                detail: card.todaysMysteries()
+            },
+            {
+                key: "books",
+                page: 1,
+                icon: "book",
+                title: card.ui.words("Read and listen", "Đọc & nghe kinh sách"),
+                detail: card.bookCount + card.ui.words(" books on this device", " cuốn sách trên máy")
+            },
+            {
+                key: "church",
+                page: 4,
+                icon: "church",
+                title: card.ui.words("Going to church", "Đi lễ"),
+                detail: card.planner.services.length ? card.planner.services[0].name + " · " + Qt.formatDateTime(new Date(card.planner.services[0].nextStart), "dd/MM · HH:mm") : card.ui.words("Save your service times", "Lưu giờ lễ của bạn")
+            },
+            {
+                key: "saints",
+                page: 5,
+                icon: "saint",
+                title: card.ui.words("Lives of saints", "Cuộc đời các thánh"),
+                detail: card.ui.words("Stories with sources", "Tiểu sử kèm nguồn")
             }
-            LButton {
-                visible: card.preferences.journey !== "study"
-                text: card.ui.words("Prepare a church visit", "Chuẩn bị đi lễ")
-                flat: true
-                onClicked: card.ui.page = 4
+        ]
+        delegate: Button {
+            id: tile
+            required property var modelData
+            objectName: "quick_" + modelData.key
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            implicitHeight: Math.max(96, body.implicitHeight + 28)
+            padding: 14
+            Accessible.name: modelData.title + ". " + modelData.detail
+            onClicked: card.ui.page = modelData.page
+            background: GlassPanel {
+                dark: card.ui.storeDark
+                border.width: tile.visualFocus || tile.hovered ? 2 : 1
+                border.color: tile.visualFocus ? "#b68c42" : tile.hovered ? card.ui.accent : card.ui.storeDark ? "#30ffffff" : "#cbd7e1"
+            }
+            contentItem: RowLayout {
+                id: body
+                spacing: 12
+                Image {
+                    source: "qrc:/assets/icons/" + tile.modelData.icon + (card.ui.storeDark ? "-light.svg" : ".svg")
+                    Layout.preferredWidth: 30
+                    Layout.preferredHeight: 30
+                    Layout.alignment: Qt.AlignTop
+                    sourceSize: Qt.size(60, 60)
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
+                    spacing: 4
+                    LLabel {
+                        text: tile.modelData.title
+                        color: card.ui.ink
+                        font.bold: true
+                        font.pixelSize: card.ui.font.pixelSize + 2
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                    LLabel {
+                        text: tile.modelData.detail
+                        color: card.ui.muted
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                }
             }
         }
     }

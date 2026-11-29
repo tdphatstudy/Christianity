@@ -64,6 +64,12 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/.tools/neural/voices/manifest.json")
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/.tools/neural/piper" "$<TARGET_FILE_DIR:lumen>/speech/piper"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/.tools/neural/voices" "$<TARGET_FILE_DIR:lumen>/speech/voices")
 endif()
+if(EXISTS "${CMAKE_SOURCE_DIR}/.tools/neural/modern/python/python.exe")
+    add_custom_command(TARGET lumen_runtime POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/.tools/neural/modern" "$<TARGET_FILE_DIR:lumen>/speech/modern"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/scripts/local_speech_worker.py" "$<TARGET_FILE_DIR:lumen>/speech/modern/worker.py"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/scripts/speech_prosody.py" "$<TARGET_FILE_DIR:lumen>/speech/modern/speech_prosody.py")
+endif()
 install(TARGETS lumen BUNDLE DESTINATION . RUNTIME DESTINATION bin)
 
 include(CTest)

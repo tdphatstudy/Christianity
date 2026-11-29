@@ -1,5 +1,87 @@
 # Lumen — implementation handoff, updated 18 November 2026
 
+## START HERE — 29 November: Korva voices and UX pass complete
+
+This section supersedes everything below, including statements that Supertonic or
+VIVOS is the Vietnamese narrator, or that Vietnamese prayer text is missing.
+
+### Request and decisions
+
+- Improve UI/UX for end users and make speech human rather than robotic.
+- Voice work follows BuddhistChain (KorvaTTS); VieNeu-TTS was not downloaded.
+- Vietnamese Catholic prayers approved with source and "awaiting review" label.
+- The user listened to the Korva samples and answered "Đạt, làm tiếp UI".
+
+### Done
+
+- Speech: see [curated voices](curated-voices.md). `PiperEngine` queue, look-ahead,
+  cache and warm-up; `SpeechController` `voiceChoices`, `continueWith`,
+  `setUpcoming`, `timedOut`; verse numbers are not spoken.
+- Listening dialog simplified; whole pages continue automatically.
+- Rosary: Vietnamese wording, optional Fatima prayer, read-along
+  (`RosaryController` `spoken`/`upcoming`), progress bar.
+- Home tiles (`JourneyCard.qml`; the saved `journey` preference is now unused),
+  Vietnamese daily prayer (`LibraryStore::quoteIn`), recent/preferred books.
+- Left-aligned sidebar, one-row library filters, reader page field with zoom under
+  Tools, notes empty state, drawn book-cover cross, gear icon.
+
+### Evidence, 29 November
+
+- All 8 CTest groups passed (`build/windows/ctest-korva-ux.log`).
+- `dist/Lumen` repackaged (about 1.4 GB); its executable matches
+  `build/windows/lumen.exe`, SHA-256 begins `24369A38`. Native captures with a
+  Windows-only PATH exited 0 and logged no QML errors.
+- Packaged Korva synthesis on an idle machine: 7.8 s first passage with model load,
+  then 2.9-4.8 s for 7-12 s of audio.
+- Before/after screenshots: `build/windows/ui-before-20261128/`,
+  `build/windows/ui-after-20261129/`; samples: `build/windows/voice-samples/`.
+
+### Open
+
+- Pastoral review of the Vietnamese prayer wording.
+- Saints and worship pages received no redesign; no observed end-user session or
+  screen-reader review.
+- Korva fetch script download path (without `--from`) never run; PhoAudiobook terms
+  and the earlier Piper/eSpeak licensing questions block public release.
+- `speech_prosody.py` has no standalone unit test.
+- Other interface languages still show English for newer screens.
+- This work is on branch `feat/natural-voices-and-ux`, proposed for `main` through
+  a pull request.
+
+## Earlier — 28 November: reading rhythm and voice preview
+
+User asked to keep improving UX and robotic narration. SpeechController now groups
+sentences within each paragraph (max 700 chars, exact offsets) and offers a bounded
+preview with a separate completion lifecycle. ReadAloudPanel has a sample button,
+pace presets and an always-visible scrollbar; Escape/close stops active preview.
+Compact ReaderPage hides zoom/note actions until Tools is expanded.
+
+Speech tests passed 11 lifecycle/functional cases (11.12 seconds). The final GUI
+run, including preview/stop/Escape/reopen/full-read, passed in 30.48 seconds.
+Logs: `ctest-reading-rhythm.log`, `ctest-reading-preview-close.log`; images:
+`reading-rhythm-native.png`. The final native VI 620×540 large-text/dark screenshot
+was inspected and has no QML errors. Native capture used Windows-only PATH.
+Packaged Piper generated a non-silent 7.28-second 16 kHz Vietnamese WAV without playing
+audio; receipt `reading-rhythm-packaged-synthesis.json`. The optional test-executable
+copy into dist was blocked by tool policy; direct packaged synthesis was used instead.
+Do not claim portable Qt sequential playback was rerun this time. The pre-existing
+synthetic mouse-outside-window warning still appears in the GUI log.
+
+Dist now matches executable hash
+`368986967FDC024CD07E768EE4F7F4F781D6B4B6CC13D66552FF33B9E518819F`.
+All build/test/capture sessions for this work are complete; no process to resume.
+Source changes are local and not committed/pushed. The GitHub repository was
+initialized on 21 November at main commit 24ad7dd; remote origin is HTTPS. No automatic
+push was performed for the current improvement request.
+
+Important: the VIVOS x_low voice model has not changed. Do not claim natural/human
+pronunciation is solved. A better Vietnamese model/runtime is the next major
+speech work: the older VAIS1000 snapshot has Lessac-base licensing questions; the
+current upstream retraining requires Piper 1.5+. Research and validate an independent
+modern runtime and model in a separate directory before replacing the working
+bundle. Keep offline operation and model/runtime license/source receipts. See
+`docs/reading-rhythm.md`. The broader production goal remains incomplete.
+
 ## Update — 18 November: guided Rosary implemented and packaged
 
 This update supersedes the older research-only status below. `RosaryController`,

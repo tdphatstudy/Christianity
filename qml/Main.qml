@@ -15,10 +15,15 @@ ApplicationWindow {
     font.family: "Segoe UI"
     font.pixelSize: store.largeText ? 17 : 14
     property int page: 0
-    onPageChanged: Qt.callLater(function () {
-        if (scroll.contentItem)
-            scroll.contentItem.contentY = 0;
-    })
+    onPageChanged: {
+        // A voice started on one page should not follow the user to another.
+        speech.stop();
+        Qt.callLater(function () {
+            if (scroll.contentItem)
+                scroll.contentItem.contentY = 0;
+        });
+    }
+    onReadingChanged: speech.stop()
     property bool reading: false
     property bool focusReading: false
     property real zoom: 1
@@ -31,6 +36,8 @@ ApplicationWindow {
     readonly property string language: store.language
     readonly property var bookStore: library
     readonly property var speechController: speech
+    readonly property var rosaryGuide: rosary
+    readonly property var worshipPlanner: worship
     readonly property string readerFit: store.readerFit
     function setReaderFit(value) {
         store.readerFit = value;
@@ -138,6 +145,18 @@ ApplicationWindow {
         return library.books.filter(function (b) {
             return root.page !== 1 || (b.title.normalize("NFC").toLowerCase().indexOf(filter.normalize("NFC").trim().toLowerCase()) >= 0 && (root.bookTradition === "all" || b.tradition === root.bookTradition) && (root.bookLanguage === "all" || b.language === root.bookLanguage));
         });
+    }
+    // Books already being read come first, then books in the reader's language.
+    function shelfBooks() {
+        const preferred = root.vi ? "Tiếng Việt" : "English";
+        const rank = b => b.lastRead ? 0 : b.language === preferred ? 1 : 2;
+        const books = filteredBooks().map((book, order) => ({
+                    book: book,
+                    order: order
+                }));
+        books.sort((a, b) => rank(a.book) - rank(b.book) || a.order - b.order);
+        const sorted = books.map(entry => entry.book);
+        return root.page === 0 ? sorted.slice(0, 3) : sorted;
     }
     function traditionName(value) {
         let names = vi ? {
@@ -371,6 +390,7 @@ ApplicationWindow {
                         highlighted: root.page === modelData.page && !root.reading
                         flat: true
                         text: root.compact ? "" : modelData.label
+                        leading: true
                         icon.source: "qrc:/assets/icons/" + modelData.icon + ".svg"
                         Accessible.name: modelData.label
                         ToolTip.visible: hovered && root.compact
@@ -397,6 +417,7 @@ ApplicationWindow {
                     objectName: "settingsButton"
                     Layout.fillWidth: true
                     text: root.compact ? "" : root.tr("Settings")
+                    leading: true
                     icon.source: "qrc:/assets/icons/settings.svg"
                     Accessible.name: root.tr("Settings")
                     flat: true
@@ -463,72 +484,82 @@ ApplicationWindow {
                     width: scroll.availableWidth
                     spacing: 22
                     GlassPanel {
+                        id: quoteCard
                         visible: root.page === 0
                         dark: store.dark
                         Layout.fillWidth: true
-                        implicitHeight: quoteColumn.implicitHeight + 56
-                        RowLayout {
+                        implicitHeight: quoteColumn.implicitHeight + 40
+                        readonly property var quote: {
+                            library.dailyQuote;
+                            return library.quoteIn(root.vi ? "vi" : "en");
+                        }
+                        ColumnLayout {
+                            id: quoteColumn
                             anchors.fill: parent
-                            anchors.margins: 28
-                            spacing: 28
-                            ColumnLayout {
-                                id: quoteColumn
+                            anchors.margins: 20
+                            spacing: 10
+                            LLabel {
+                                text: root.words("TODAY'S PRAYER · CATHOLIC TRADITION", "LỜI NGUYỆN HÔM NAY · TRUYỀN THỐNG CÔNG GIÁO")
+                                color: root.accent
+                                font.pixelSize: 11
+                                font.letterSpacing: 1
+                                font.bold: true
+                                wrapMode: Text.Wrap
                                 Layout.fillWidth: true
-                                spacing: 18
-                                LLabel {
-                                    text: root.words("TODAY'S PRAYER · CATHOLIC TRADITION", "LỜI NGUYỆN · TRUYỀN THỐNG CÔNG GIÁO")
-                                    color: root.accent
-                                    font.pixelSize: 10
-                                    font.letterSpacing: 1
-                                    font.bold: true
-                                    wrapMode: Text.Wrap
-                                    Layout.fillWidth: true
-                                }
-                                Text {
-                                    textFormat: Text.PlainText
-                                    text: "“" + library.dailyQuote.text + "”"
-                                    color: root.ink
-                                    font.family: "Georgia"
-                                    font.pixelSize: root.compact ? 26 : 34
-                                    wrapMode: Text.Wrap
-                                    Layout.fillWidth: true
-                                }
-                                LLabel {
-                                    text: library.dailyQuote.prayer + " · " + library.dailyQuote.language
-                                    color: root.muted
-                                    font.pixelSize: 12
-                                }
-                                LLabel {
-                                    text: library.dailyQuote.source
-                                    color: root.muted
-                                    wrapMode: Text.Wrap
-                                    font.pixelSize: 11
-                                    Layout.fillWidth: true
-                                }
-                                Flow {
-                                    Layout.fillWidth: true
-                                    spacing: 8
-                                    LButton {
-                                        objectName: "openPrayerBook"
-                                        text: root.words("Explore the prayer book", "Mở sách kinh")
-                                        highlighted: true
-                                        enabled: library.books.length > 0
-                                        onClicked: root.openPrayerBook()
-                                    }
-                                    LButton {
-                                        text: root.words("Another passage", "Trích đoạn khác")
-                                        flat: true
-                                        onClicked: library.anotherQuote()
-                                    }
-                                }
                             }
-                            BookCover {
-                                visible: !root.compact
-                                Layout.preferredWidth: 150
-                                Layout.preferredHeight: 214
-                                bookTitle: "A Manual\nof Prayers"
-                                subtitle: "BALTIMORE · 1888"
-                                rotation: 4
+                            Text {
+                                textFormat: Text.PlainText
+                                text: "“" + quoteCard.quote.text + "”"
+                                color: root.ink
+                                font.family: "Georgia"
+                                font.pixelSize: root.compact ? 22 : 28
+                                wrapMode: Text.Wrap
+                                Layout.fillWidth: true
+                            }
+                            LLabel {
+                                text: quoteCard.quote.prayer + " · " + quoteCard.quote.source
+                                color: root.muted
+                                wrapMode: Text.Wrap
+                                font.pixelSize: 12
+                                Layout.fillWidth: true
+                            }
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                LButton {
+                                    objectName: "quoteListen"
+                                    text: speech.active ? root.words("Stop voice", "Dừng đọc") : root.words("Listen", "Nghe lời nguyện")
+                                    highlighted: true
+                                    onClicked: {
+                                        if (speech.active) {
+                                            speech.stop();
+                                            return;
+                                        }
+                                        speech.prepareLanguage(quoteCard.quote.locale);
+                                        speech.read(quoteCard.quote.text);
+                                    }
+                                }
+                                LButton {
+                                    text: root.words("Another passage", "Trích đoạn khác")
+                                    onClicked: {
+                                        speech.stop();
+                                        library.anotherQuote();
+                                    }
+                                }
+                                LButton {
+                                    objectName: "openPrayerBook"
+                                    text: root.words("Explore the prayer book", "Sách kinh (tiếng Anh)")
+                                    flat: true
+                                    enabled: library.books.length > 0
+                                    onClicked: root.openPrayerBook()
+                                }
+                                LLabel {
+                                    visible: speech.error.length > 0 || speech.preparing
+                                    text: speech.error || root.words("Preparing voice…", "Đang chuẩn bị giọng đọc…")
+                                    color: root.muted
+                                    height: 42
+                                    verticalAlignment: Text.AlignVCenter
+                                }
                             }
                         }
                     }
@@ -536,75 +567,61 @@ ApplicationWindow {
                         visible: root.page === 0
                         Layout.fillWidth: true
                         ui: root
-                        preferences: store
-                    }
-                    GlassPanel {
-                        visible: root.page === 0
-                        dark: store.dark
-                        Layout.fillWidth: true
-                        implicitHeight: visitPrompt.implicitHeight + 36
-                        ColumnLayout {
-                            id: visitPrompt
-                            anchors.fill: parent
-                            anchors.margins: 18
-                            spacing: 10
-                            LLabel {
-                                text: root.words("Your next visit to church", "Lần đi lễ kế tiếp của bạn")
-                                color: root.ink
-                                font.pixelSize: 20
-                                font.family: "Georgia"
-                                wrapMode: Text.Wrap
-                                Layout.fillWidth: true
-                            }
-                            LLabel {
-                                text: worship.services.length ? worship.services[0].name + " · " + Qt.formatDateTime(new Date(worship.services[0].nextStart), "ddd, dd MMM · HH:mm") : root.words("Save your parish and a time you have confirmed, so it is easy to return.", "Lưu nhà thờ và giờ đã xác nhận để dễ chuẩn bị cho lần tham dự tiếp theo.")
-                                color: root.muted
-                                wrapMode: Text.Wrap
-                                Layout.fillWidth: true
-                            }
-                            LButton {
-                                text: root.words("Plan a visit", "Chuẩn bị đi lễ")
-                                onClicked: root.page = 4
-                            }
-                        }
+                        rosary: root.rosaryGuide
+                        planner: root.worshipPlanner
+                        bookCount: library.books.length
                     }
                     RowLayout {
                         visible: root.page === 0 || root.page === 1
                         Layout.fillWidth: true
                         LLabel {
-                            text: root.page === 0 ? root.words("Your reading shelf", "Giá sách của bạn") : root.words("Saved on this device", "Đã lưu trên thiết bị")
+                            readonly property bool resuming: library.books.some(b => !!b.lastRead)
+                            text: root.page === 1 ? root.words("Saved on this device", "Đã lưu trên thiết bị") : resuming ? root.words("Continue reading", "Đọc tiếp") : root.words("Start with a book", "Bắt đầu với một cuốn sách")
                             color: root.ink
                             font.pixelSize: 19
                             font.bold: true
                             Layout.fillWidth: true
                         }
                         LLabel {
-                            text: (root.page === 1 ? root.filteredBooks().length : library.books.length) + root.words(" books", " cuốn sách")
+                            visible: root.page === 1
+                            text: root.filteredBooks().length + root.words(" books", " cuốn sách")
                             color: root.muted
                             font.pixelSize: 12
                         }
+                        LButton {
+                            objectName: "allBooksButton"
+                            visible: root.page === 0
+                            flat: true
+                            text: root.words("All books", "Xem tất cả sách")
+                            onClicked: root.page = 1
+                        }
                     }
-                    LField {
+                    GridLayout {
                         visible: root.page === 1
                         Layout.fillWidth: true
-                        placeholderText: root.words("Search your books…", "Tìm sách trong thư viện…")
-                        onTextChanged: root.filter = text
-                    }
-                    LCombo {
-                        objectName: "bookTraditionFilter"
-                        visible: root.page === 1
-                        model: root.vi ? ["Tất cả truyền thống", "Công giáo", "Chính Thống", "Anh giáo", "Tin Lành", "Sách cá nhân"] : ["All traditions", "Roman Catholic", "Eastern Orthodox", "Anglican", "Protestant", "Personal imports"]
-                        currentIndex: ["all", "catholic", "orthodox", "anglican", "protestant", "personal"].indexOf(root.bookTradition)
-                        onActivated: root.bookTradition = ["all", "catholic", "orthodox", "anglican", "protestant", "personal"][currentIndex]
-                        Accessible.name: root.words("Book tradition", "Truyền thống sách")
-                    }
-                    LCombo {
-                        objectName: "bookLanguageFilter"
-                        visible: root.page === 1
-                        model: [root.words("All book languages", "Tất cả ngôn ngữ sách"), "Tiếng Việt", "English", root.words("Unknown", "Chưa rõ")]
-                        currentIndex: ["all", "Tiếng Việt", "English", "Unknown"].indexOf(root.bookLanguage)
-                        onActivated: root.bookLanguage = ["all", "Tiếng Việt", "English", "Unknown"][currentIndex]
-                        Accessible.name: root.words("Book language", "Ngôn ngữ sách")
+                        columns: width > 760 ? 3 : 1
+                        columnSpacing: 12
+                        rowSpacing: 10
+                        LField {
+                            Layout.fillWidth: true
+                            placeholderText: root.words("Search your books…", "Tìm sách trong thư viện…")
+                            onTextChanged: root.filter = text
+                            Accessible.name: placeholderText
+                        }
+                        LCombo {
+                            objectName: "bookTraditionFilter"
+                            model: root.vi ? ["Tất cả truyền thống", "Công giáo", "Chính Thống", "Anh giáo", "Tin Lành", "Sách cá nhân"] : ["All traditions", "Roman Catholic", "Eastern Orthodox", "Anglican", "Protestant", "Personal imports"]
+                            currentIndex: ["all", "catholic", "orthodox", "anglican", "protestant", "personal"].indexOf(root.bookTradition)
+                            onActivated: root.bookTradition = ["all", "catholic", "orthodox", "anglican", "protestant", "personal"][currentIndex]
+                            Accessible.name: root.words("Book tradition", "Truyền thống sách")
+                        }
+                        LCombo {
+                            objectName: "bookLanguageFilter"
+                            model: [root.words("All book languages", "Tất cả ngôn ngữ sách"), "Tiếng Việt", "English", root.words("Unknown", "Chưa rõ")]
+                            currentIndex: ["all", "Tiếng Việt", "English", "Unknown"].indexOf(root.bookLanguage)
+                            onActivated: root.bookLanguage = ["all", "Tiếng Việt", "English", "Unknown"][currentIndex]
+                            Accessible.name: root.words("Book language", "Ngôn ngữ sách")
+                        }
                     }
                     LLabel {
                         objectName: "noMatchingBooks"
@@ -616,28 +633,30 @@ ApplicationWindow {
                     }
                     GridLayout {
                         visible: root.page === 0 || root.page === 1
-                        columns: width > 1000 ? 3 : width > 650 ? 2 : 1
+                        columns: width > (root.page === 0 ? 860 : 1000) ? 3 : width > 650 ? 2 : 1
                         Layout.fillWidth: true
                         columnSpacing: 18
                         rowSpacing: 18
                         Repeater {
                             model: {
                                 let books = library.books;
-                                return root.filteredBooks();
+                                return root.shelfBooks();
                             }
                             delegate: GlassPanel {
                                 required property var modelData
                                 dark: store.dark
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 240
-                                implicitHeight: Math.max(224, bookDetails.implicitHeight) + 40
+                                Layout.preferredWidth: 1
+                                Layout.fillHeight: true
+                                implicitHeight: Math.max(root.page === 0 ? 180 : 224, bookDetails.implicitHeight) + 40
                                 RowLayout {
                                     anchors.fill: parent
                                     anchors.margins: 20
                                     spacing: 20
                                     BookCover {
-                                        Layout.preferredWidth: 112
-                                        Layout.preferredHeight: 172
+                                        Layout.preferredWidth: root.page === 0 ? 92 : 112
+                                        Layout.preferredHeight: root.page === 0 ? 142 : 172
                                         warm: modelData.title.indexOf("Imitation") >= 0
                                         bookTitle: modelData.title.indexOf("Manual") >= 0 ? "A Manual\nof Prayers" : modelData.title.replace(" · 1888", "")
                                         subtitle: (modelData.year || "PDF") + " · " + modelData.language
@@ -649,12 +668,12 @@ ApplicationWindow {
                                         LLabel {
                                             text: "PDF · " + modelData.pages + root.words(" pages", " trang")
                                             color: root.muted
-                                            font.pixelSize: 10
+                                            font.pixelSize: root.font.pixelSize - 2
                                         }
                                         LLabel {
                                             text: root.traditionName(modelData.tradition) + " · " + modelData.language
                                             color: root.accent
-                                            font.pixelSize: 11
+                                            font.pixelSize: root.font.pixelSize - 1
                                             wrapMode: Text.Wrap
                                             Layout.fillWidth: true
                                         }
@@ -669,12 +688,13 @@ ApplicationWindow {
                                         LLabel {
                                             text: modelData.lastRead ? root.words("Continue at page ", "Đọc tiếp trang ") + (modelData.page + 1) : root.words("Ready to read offline", "Sẵn sàng đọc ngoại tuyến")
                                             color: root.muted
-                                            font.pixelSize: 11
+                                            font.pixelSize: root.font.pixelSize - 1
                                             wrapMode: Text.Wrap
                                             Layout.fillWidth: true
                                         }
                                         ProgressBar {
                                             id: bookProgress
+                                            visible: !!modelData.lastRead
                                             Layout.fillWidth: true
                                             value: modelData.lastRead ? (modelData.page + 1) / modelData.pages : 0
                                             implicitHeight: 4
@@ -747,7 +767,7 @@ ApplicationWindow {
                         }
                     }
                     LLabel {
-                        visible: root.page === 0 || root.page === 1
+                        visible: root.page === 1
                         text: root.words("Each book keeps its original language and tradition. The Vietnamese Bible is a Protestant translation. Historical prayer books are not current local liturgical editions.", "Mỗi sách giữ ngôn ngữ và truyền thống riêng. Kinh Thánh tiếng Việt trong thư viện là bản dịch Tin Lành. Sách kinh lịch sử không phải ấn bản phụng vụ hiện hành tại giáo xứ.")
                         color: root.muted
                         wrapMode: Text.Wrap
@@ -755,20 +775,64 @@ ApplicationWindow {
                         font.pixelSize: 12
                     }
                     ColumnLayout {
+                        id: notesPage
                         visible: root.page === 2
                         Layout.fillWidth: true
                         spacing: 14
+                        readonly property var notes: {
+                            let revision = root.notesRevision;
+                            return library.allNotes();
+                        }
+                        readonly property var highlights: {
+                            let revision = root.notesRevision;
+                            return library.allHighlights();
+                        }
+                        readonly property var bookmarks: {
+                            let revision = root.notesRevision;
+                            return library.allBookmarks();
+                        }
+                        readonly property bool empty: !notes.length && !highlights.length && !bookmarks.length
+                        GlassPanel {
+                            objectName: "notesEmptyState"
+                            visible: notesPage.empty
+                            dark: store.dark
+                            Layout.fillWidth: true
+                            implicitHeight: emptyNotes.implicitHeight + 40
+                            ColumnLayout {
+                                id: emptyNotes
+                                anchors.fill: parent
+                                anchors.margins: 20
+                                spacing: 12
+                                LLabel {
+                                    text: root.words("Nothing saved yet", "Chưa có điều gì được lưu")
+                                    color: root.ink
+                                    font.pixelSize: 20
+                                    font.family: "Georgia"
+                                    wrapMode: Text.Wrap
+                                    Layout.fillWidth: true
+                                }
+                                LLabel {
+                                    text: root.words("While reading, press Bookmark to keep a page or Note to write about it. To highlight a passage, open Tools and choose Select text.", "Khi đọc sách, bấm “Đánh dấu” để giữ lại trang hoặc “Ghi chú” để viết vài dòng. Muốn tô sáng một đoạn, mở “Công cụ” rồi chọn “Chọn chữ”.")
+                                    color: root.muted
+                                    wrapMode: Text.Wrap
+                                    Layout.fillWidth: true
+                                }
+                                LButton {
+                                    text: root.words("Open the library", "Mở thư viện")
+                                    highlighted: true
+                                    onClicked: root.page = 1
+                                }
+                            }
+                        }
                         LLabel {
-                            text: root.words("Notes from your books. Return to a page whenever you need it.", "Ghi chú từ các cuốn sách. Trở lại trang gốc bất cứ lúc nào.")
-                            color: root.muted
-                            wrapMode: Text.Wrap
+                            visible: notesPage.notes.length > 0
+                            text: root.words("Page notes", "Ghi chú theo trang")
+                            color: root.ink
+                            font.pixelSize: 20
                             Layout.fillWidth: true
                         }
                         Repeater {
-                            model: {
-                                let r = root.notesRevision;
-                                return library.allNotes();
-                            }
+                            model: notesPage.notes
                             delegate: GlassPanel {
                                 required property var modelData
                                 Layout.fillWidth: true
@@ -803,25 +867,19 @@ ApplicationWindow {
                             }
                         }
                         LLabel {
-                            text: root.words("Your highlighted passages", "Những đoạn bạn đã tô sáng")
+                            visible: notesPage.bookmarks.length > 0
+                            text: root.words("Bookmarked pages", "Trang đã đánh dấu")
                             color: root.ink
                             font.pixelSize: 20
                             Layout.fillWidth: true
                         }
-                        LLabel {
-                            text: root.words("Bookmarked pages", "Trang đã đánh dấu")
-                            color: root.ink
-                            font.pixelSize: 20
-                        }
                         Repeater {
-                            model: {
-                                let revision = root.notesRevision;
-                                return library.allBookmarks();
-                            }
+                            model: notesPage.bookmarks
                             delegate: LButton {
                                 required property var modelData
                                 Layout.fillWidth: true
-                                text: modelData.title + " · PDF " + (modelData.page + 1)
+                                leading: true
+                                text: modelData.title + root.words(" · Page ", " · Trang ") + (modelData.page + 1)
                                 onClicked: {
                                     const target = modelData.page;
                                     if (root.openBook(modelData.id))
@@ -830,20 +888,14 @@ ApplicationWindow {
                             }
                         }
                         LLabel {
-                            visible: {
-                                let revision = root.notesRevision;
-                                return library.allHighlights().length === 0;
-                            }
-                            text: root.words("Keep a passage from a PDF using Select text or Text view in the reader.", "Lưu một đoạn từ PDF bằng Chọn chữ hoặc Bản chữ trong trình đọc.")
-                            color: root.muted
-                            wrapMode: Text.Wrap
+                            visible: notesPage.highlights.length > 0
+                            text: root.words("Your highlighted passages", "Những đoạn bạn đã tô sáng")
+                            color: root.ink
+                            font.pixelSize: 20
                             Layout.fillWidth: true
                         }
                         Repeater {
-                            model: {
-                                let revision = root.notesRevision;
-                                return library.allHighlights();
-                            }
+                            model: notesPage.highlights
                             delegate: HighlightCard {
                                 required property var modelData
                                 Layout.fillWidth: true
@@ -1008,6 +1060,7 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 ui: root
                 controller: rosary
+                speech: root.speechController
             }
             ReaderPage {
                 id: readerPage

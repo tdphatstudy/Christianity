@@ -94,28 +94,42 @@ QVariantList RosaryController::mysteries(const QString &language) const
 }
 QVariantMap RosaryController::current(const QString &language) const
 {
+    return describe(step, language);
+}
+QVariantMap RosaryController::upcoming(const QString &language) const
+{
+    return step < StepCount ? describe(step + 1, language) : QVariantMap();
+}
+// "spoken" is what read-along says for a step, in the language named by "textLanguage".
+QVariantMap RosaryController::describe(int position, const QString &language) const
+{
     const bool vi = language == "vi";
-    QVariantMap result{{"decade", -1}, {"bead", 0}, {"body", ""}, {"prayerId", ""}, {"pdfPage", 0}};
-    if (complete())
+    QVariantMap result{{"decade", -1}, {"bead", 0},    {"body", ""},   {"prayerId", ""},
+                       {"pdfPage", 0}, {"optional", ""}, {"spoken", ""}, {"textLanguage", vi ? "vi" : "en"}};
+    if (position >= StepCount)
     {
-        result["title"] = vi ? "Khép lại giờ cầu nguyện" : "A moment of peace";
-        result["instruction"] = vi ? "Bạn đã đi hết năm chục kinh. Hãy ở lại trong thinh lặng nếu muốn."
-                                   : "You have reached the end of five decades. Stay in silence if you wish.";
+        const QString title = vi ? "Khép lại giờ cầu nguyện" : "A moment of peace";
+        const QString instruction =
+            vi ? "Bạn đã đi hết năm chục kinh. Hãy ở lại trong thinh lặng nếu muốn."
+               : "You have reached the end of five decades. Stay in silence if you wish.";
+        result["title"] = title;
+        result["instruction"] = instruction;
+        result["spoken"] = title + ".\n\n" + instruction;
         return result;
     }
     QString id;
-    if (step < 7)
+    if (position < 7)
     {
-        id = QStringList{"cross", "creed", "father", "hail", "hail", "hail", "glory"}.at(step);
-        if (step >= 3 && step <= 5)
-            result["bead"] = step - 2;
+        id = QStringList{"cross", "creed", "father", "hail", "hail", "hail", "glory"}.at(position);
+        if (position >= 3 && position <= 5)
+            result["bead"] = position - 2;
         result["instruction"] = vi ? "Khởi đầu chậm rãi. Bạn có thể dâng một ý nguyện trong lòng."
                                    : "Begin slowly. You may bring a prayer intention to mind.";
     }
-    else if (step < 72)
+    else if (position < 72)
     {
-        const int decade = (step - 7) / 13;
-        const int offset = (step - 7) % 13;
+        const int decade = (position - 7) / 13;
+        const int offset = (position - 7) % 13;
         const auto mystery = mysteries(language).at(decade).toMap();
         result["decade"] = decade;
         result["mystery"] = mystery["title"];
@@ -123,8 +137,14 @@ QVariantMap RosaryController::current(const QString &language) const
         result["instruction"] = mystery["reflection"];
         if (offset == 0)
         {
+            const auto ordinal =
+                (vi ? QStringList{"thứ nhất", "thứ hai", "thứ ba", "thứ bốn", "thứ năm"}
+                    : QStringList{"first", "second", "third", "fourth", "fifth"})
+                    .at(decade);
             result["title"] = mystery["title"];
             result["prayerId"] = "meditation";
+            result["spoken"] = (vi ? "Mầu nhiệm " + ordinal : "The " + ordinal + " mystery") + ": " +
+                               mystery["title"].toString() + ".\n\n" + mystery["reflection"].toString();
             return result;
         }
         id = offset == 1 ? "father" : offset == 12 ? "glory" : "hail";
@@ -133,16 +153,31 @@ QVariantMap RosaryController::current(const QString &language) const
     }
     else
     {
-        id = step == 72 ? "queen" : "cross";
+        id = position == 72 ? "queen" : "cross";
         result["instruction"] =
             vi ? "Bạn có thể thêm lời nguyện kết theo sách kinh của cộng đoàn."
                : "You may add the concluding prayer used in your community's prayer book.";
     }
-    const auto prayer = content.value("prayers").toMap().value(id).toMap();
+    const auto prayers = content.value("prayers").toMap();
+    const auto prayer = prayers.value(id).toMap();
+    auto text = vi ? prayer.value("bodyVi").toString() : QString();
+    if (text.isEmpty())
+    {
+        text = prayer.value("body").toString();
+        result["textLanguage"] = "en";
+    }
     result["prayerId"] = id;
     result["title"] = translated(prayer.value("title"), language);
-    result["body"] = prayer.value("body");
+    result["body"] = text;
     result["pdfPage"] = prayer.value("pdfPage");
+    // A common addition after each decade; shown and read, without adding a step.
+    if (vi && id == "glory" && result["decade"].toInt() >= 0)
+        result["optional"] = prayers.value("fatima").toMap().value("bodyVi");
+    auto spoken = text;
+    spoken.replace("V. ", "").replace("R. ", "");
+    if (!result["optional"].toString().isEmpty())
+        spoken += "\n\n" + result["optional"].toString();
+    result["spoken"] = spoken;
     return result;
 }
 bool RosaryController::selectSet(const QString &id)

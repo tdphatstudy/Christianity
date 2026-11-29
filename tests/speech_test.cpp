@@ -3,6 +3,7 @@
 #include <QAudioBuffer>
 #include <QCoreApplication>
 #include <QDataStream>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QRegularExpression>
 #include <QTemporaryDir>
@@ -14,6 +15,134 @@ class SpeechTest : public QObject
     Q_OBJECT
     QTemporaryDir preferences;
   private slots:
+    void curatedMaleFemaleProfilesGenerateDifferentAudio()
+    {
+        PiperEngine neural;
+        QList<int> choices;
+        for (int i = 0; i < neural.voices().size(); ++i)
+            if (neural.voices()[i].toMap().value("curated").toBool())
+                choices.append(i);
+        QCOMPARE(choices.size(), 5); // Two Supertonic presets and three Korva voices.
+        QByteArray previous;
+        for (int index : choices)
+        {
+            QSignalSpy generated(&neural, &PiperEngine::generated);
+            QSignalSpy failed(&neural, &PiperEngine::failed);
+            neural.generate(QString::fromUtf8("Bình an cho gia đình chúng con."), index, -.25, 0, false, "vi");
+            QTRY_VERIFY_WITH_TIMEOUT(!generated.isEmpty() || !failed.isEmpty(), 90000);
+            QVERIFY2(failed.isEmpty(),
+                     qPrintable(failed.isEmpty() ? QString() : failed.first().first().toString()));
+            QFile wave(generated.first().first().toString());
+            QVERIFY(wave.open(QIODevice::ReadOnly));
+            const auto bytes = wave.readAll();
+            QCOMPARE(bytes.left(4), QByteArray("RIFF"));
+            QVERIFY(bytes.size() > 44100);
+            const auto destination = QCoreApplication::applicationDirPath() + "/curated-" +
+                                     neural.voices()[index].toMap()["id"].toString().replace(':', '-') +
+                                     ".wav";
+            QFile::remove(destination);
+            QVERIFY(QFile::copy(wave.fileName(), destination));
+            if (!previous.isEmpty())
+                QVERIFY(previous != bytes);
+            previous = bytes;
+        }
+    }
+    void legacyChoiceUpgradesOnceAndThenKeepsAnExplicitChoice()
+    {
+        QSettings settings;
+        settings.remove("speech/curatedVoice/vi-tier2");
+        settings.setValue("speech/curatedVoice/vi", true);
+        settings.setValue("speech/voice/vi", "supertonic:M1");
+        settings.sync();
+        int female = -1;
+        {
+            SpeechController speech;
+            speech.prepareLanguage("vi");
+            QCOMPARE(speech.engineName(), QString("korva"));
+            QCOMPARE(speech.voices()[speech.voiceIndex()].toMap()["id"].toString(), QString("korva:huu_dat"));
+            QCOMPARE(speech.voiceChoices().size(), 3);
+            for (int i = 0; i < speech.voices().size(); ++i)
+                if (speech.voices()[i].toMap()["id"] == "korva:phuong_linh")
+                    female = i;
+            QVERIFY(female >= 0);
+            speech.setVoiceIndex(female);
+        }
+        SpeechController reopened;
+        reopened.prepareLanguage("vi");
+        QCOMPARE(reopened.voiceIndex(), female);
+        QVERIFY(reopened.languageMatched());
+        reopened.prepareLanguage("fr");
+        QVERIFY(reopened.languageMatched());
+        QCOMPARE(reopened.engineName(), QString("supertonic3"));
+        QCOMPARE(reopened.voiceChoices().size(), 2);
+    }
+    void curatedReadingCanPauseCompleteAndCancel()
+    {
+        SpeechController speech;
+        speech.prepareLanguage("vi");
+        const auto voices = speech.voices();
+        int male = -1;
+        for (int i = 0; i < voices.size(); ++i)
+            if (voices[i].toMap()["id"] == "korva:huu_dat")
+                male = i;
+        QVERIFY(male >= 0);
+        speech.setVoiceIndex(male);
+        speech.setVolume(0);
+        QSignalSpy completed(&speech, &SpeechController::finished);
+        QVERIFY(speech.read(QString::fromUtf8("Bình an.\n\nXin cảm ơn.")));
+        QCOMPARE(speech.segmentCount(), 2);
+        speech.pauseResume();
+        QTRY_VERIFY(speech.paused());
+        speech.pauseResume();
+        QTRY_VERIFY(!speech.paused());
+        QTRY_VERIFY_WITH_TIMEOUT(!completed.isEmpty() || !speech.error().isEmpty(), 90000);
+        QVERIFY2(speech.error().isEmpty(), qPrintable(speech.error()));
+        QCOMPARE(completed.size(), 1);
+        QVERIFY(!speech.active());
+        QVERIFY(speech.preview(QString::fromUtf8("Xin ban bình an cho mọi người.")));
+        QVERIFY(speech.preparing());
+        speech.stop();
+        QTest::qWait(200);
+        QVERIFY(!speech.active());
+        QVERIFY(!speech.preparing());
+        QVERIFY(!speech.previewing());
+        QCOMPARE(completed.size(), 1);
+    }
+    void lookAheadPassageIsReusedAndARepeatedPrayerPlaysFromCache()
+    {
+        PiperEngine neural;
+        int voice = -1;
+        for (int i = 0; i < neural.voices().size(); ++i)
+            if (neural.voices()[i].toMap()["id"] == "korva:huu_dat")
+                voice = i;
+        QVERIFY(voice >= 0);
+        QSignalSpy generated(&neural, &PiperEngine::generated);
+        QSignalSpy failed(&neural, &PiperEngine::failed);
+        const auto first = QString::fromUtf8("Sáng danh Đức Chúa Cha.");
+        const auto second = QString::fromUtf8("Xin ban bình an.");
+        neural.generate(first, voice, 0, 0, false, "vi");
+        neural.prefetch(second, voice, 0, "vi");
+        QTRY_VERIFY_WITH_TIMEOUT(!generated.isEmpty() || !failed.isEmpty(), 90000);
+        neural.generate(second, voice, 0, 0, false, "vi");
+        QTRY_VERIFY_WITH_TIMEOUT(generated.size() >= 2 || !failed.isEmpty(), 90000);
+        QElapsedTimer repeat;
+        repeat.start();
+        neural.generate(first, voice, 0, 0, false, "vi");
+        QVERIFY(neural.preparing());
+        QTRY_COMPARE_WITH_TIMEOUT(generated.size(), 3, 1000);
+        QVERIFY(failed.isEmpty());
+        QCOMPARE(generated[2].first().toString(), generated[0].first().toString());
+        QVERIFY(repeat.elapsed() < 1000);
+    }
+    void printedVerseNumbersAreNotSpoken()
+    {
+        const auto result = cleanSpeechText(QString::fromUtf8(
+            "16Vì Đức Chúa Trời yêu thương thế gian. 17Người sai Con mình. Giăng 3:16 và 144 người."));
+        QVERIFY(result.startsWith(QString::fromUtf8("Vì Đức Chúa Trời")));
+        QVERIFY(!result.contains("17"));
+        QVERIFY(result.contains("3:16"));
+        QVERIFY(result.contains("144"));
+    }
     void cleanedNarrationPreservesVietnameseAndMeaningfulPunctuation()
     {
         const auto result =
@@ -74,7 +203,7 @@ class SpeechTest : public QObject
         QVERIFY(reopened.languageMatched());
         reopened.setVolume(0);
         QSignalSpy completed(&reopened, &SpeechController::finished);
-        QVERIFY(reopened.read(QString::fromUtf8("Bình an. Xin cảm ơn.")));
+        QVERIFY(reopened.read(QString::fromUtf8("Bình an.\n\nXin cảm ơn.")));
         QTRY_VERIFY_WITH_TIMEOUT(completed.count() > 0 || !reopened.error().isEmpty(), 30000);
         QVERIFY2(reopened.error().isEmpty(), qPrintable(reopened.error()));
         QVERIFY(!reopened.active());
@@ -118,6 +247,35 @@ class SpeechTest : public QObject
         combined.remove(whitespace);
         QCOMPARE(combined, expected);
         QVERIFY(SpeechController::segmentText(" \n\t").isEmpty());
+    }
+    void sentencesShareProsodyWithinEachParagraph()
+    {
+        const auto text = QString::fromUtf8("Bình an cho gia đình. Xin ban lòng kiên nhẫn!\n\nHãy ở lại "
+                                            "trong thinh lặng. Chúng con cảm tạ Chúa.");
+        const auto chunks = SpeechController::segmentText(text);
+        QCOMPARE(chunks.size(), 2);
+        QCOMPARE(chunks[0].text, text.section("\n\n", 0, 0));
+        QCOMPARE(chunks[1].text, text.section("\n\n", 1, 1));
+        QCOMPARE(text.mid(chunks[1].offset), chunks[1].text);
+    }
+    void previewIsCancellableAndDoesNotFinishTheDocument()
+    {
+        SpeechController speech(nullptr, "mock");
+        speech.prepareLanguage("en");
+        speech.setVolume(0);
+        QSignalSpy documentFinished(&speech, &SpeechController::finished);
+        QVERIFY(speech.preview("Peace."));
+        QVERIFY(speech.previewing());
+        QTRY_VERIFY_WITH_TIMEOUT(!speech.active(), 15000);
+        QVERIFY(!speech.previewing());
+        QCOMPARE(documentFinished.count(), 0);
+        QVERIFY(speech.preview(QString("Peace and kindness. ").repeated(100)));
+        QVERIFY(speech.currentText().size() <= 240);
+        speech.stop();
+        QVERIFY(!speech.active());
+        QVERIFY(!speech.previewing());
+        QVERIFY(speech.read("Peace."));
+        QTRY_COMPARE_WITH_TIMEOUT(documentFinished.count(), 1, 15000);
     }
     void queuePauseCancelAndPreferences()
     {

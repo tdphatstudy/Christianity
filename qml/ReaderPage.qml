@@ -32,89 +32,78 @@ ColumnLayout {
                 id: toolbar
                 width: parent.width
                 spacing: 8
-                LButton {
-                    text: "‹"
-                    width: 38
-                    enabled: reader.library.pageNumber > 0
-                    Accessible.name: reader.ui.words("Previous page", "Trang trước")
-                    onClicked: reader.library.pageNumber--
-                }
-                SpinBox {
-                    id: pageSelector
-                    width: 116
-                    from: 1
-                    to: Math.max(1, reader.library.pageCount)
-                    value: reader.library.pageNumber + 1
-                    editable: true
-                    onValueModified: reader.library.pageNumber = value - 1
-                    Accessible.name: reader.ui.words("Page number", "Số trang")
-                }
-                LButton {
-                    objectName: "nextPage"
-                    text: "›"
-                    width: 38
-                    enabled: reader.library.pageNumber < reader.library.pageCount - 1
-                    Accessible.name: reader.ui.words("Next page", "Trang kế tiếp")
-                    onClicked: reader.library.pageNumber++
-                }
-                LButton {
-                    text: "−"
-                    width: 38
-                    Accessible.name: reader.ui.words("Zoom out", "Thu nhỏ")
-                    onClicked: reader.ui.zoom = Math.max(.5, reader.ui.zoom - .25)
-                }
-                LButton {
-                    text: reader.ui.zoom.toFixed(2).replace(/0+$/, "").replace(/\.$/, "") + "×"
-                    width: 70
-                    Accessible.name: reader.ui.words("Reset zoom for the selected fit mode", "Đặt lại phóng to theo chế độ vừa trang")
-                    onClicked: reader.ui.zoom = 1
-                }
-                LButton {
-                    text: "+"
-                    width: 38
-                    Accessible.name: reader.ui.words("Zoom in", "Phóng to")
-                    onClicked: reader.ui.zoom = Math.min(3, reader.ui.zoom + .25)
-                }
-                LCombo {
-                    objectName: "pageFitSelector"
-                    implicitWidth: 145
-                    model: reader.ui.vi ? ["Vừa trang", "Vừa ngang"] : ["Whole page", "Page width"]
-                    currentIndex: reader.ui.readerFit === "page" ? 0 : 1
-                    onActivated: {
-                        reader.ui.setReaderFit(currentIndex === 0 ? "page" : "width");
-                        reader.ui.zoom = 1;
+                // One group for moving between pages, so it never splits across rows.
+                Row {
+                    spacing: 6
+                    LButton {
+                        text: "‹"
+                        width: 44
+                        implicitWidth: 44
+                        implicitHeight: 44
+                        enabled: reader.library.pageNumber > 0
+                        Accessible.name: reader.ui.words("Previous page", "Trang trước")
+                        onClicked: reader.library.pageNumber--
                     }
-                    Accessible.name: reader.ui.words("Page fitting mode", "Chế độ vừa trang")
+                    LField {
+                        id: pageSelector
+                        objectName: "pageNumberField"
+                        width: 70
+                        horizontalAlignment: TextInput.AlignHCenter
+                        inputMethodHints: Qt.ImhDigitsOnly
+                        validator: IntValidator {
+                            bottom: 1
+                            top: Math.max(1, reader.library.pageCount)
+                        }
+                        function sync() {
+                            text = reader.library.pageNumber + 1;
+                        }
+                        Component.onCompleted: sync()
+                        onAccepted: {
+                            reader.library.pageNumber = parseInt(text) - 1;
+                            // Give the arrow keys back to page turning.
+                            focus = false;
+                        }
+                        onActiveFocusChanged: if (activeFocus)
+                            selectAll()
+                        else
+                            sync()
+                        Accessible.name: reader.ui.words("Page number", "Số trang")
+                    }
+                    LLabel {
+                        text: "/ " + reader.library.pageCount
+                        color: reader.ui.muted
+                        height: 44
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    LButton {
+                        objectName: "nextPage"
+                        text: "›"
+                        width: 44
+                        implicitWidth: 44
+                        implicitHeight: 44
+                        enabled: reader.library.pageNumber < reader.library.pageCount - 1
+                        Accessible.name: reader.ui.words("Next page", "Trang kế tiếp")
+                        onClicked: reader.library.pageNumber++
+                    }
                 }
                 LButton {
-                    text: reader.ui.words("Note", "Ghi chú")
-                    onClicked: reader.noteRequested()
-                }
-                LButton {
-                    objectName: "focusReadingButton"
-                    text: reader.ui.words("Focus", "Tập trung")
-                    checkable: true
-                    checked: reader.ui.focusReading
-                    onClicked: reader.ui.focusReading = checked
+                    objectName: "readAloudButton"
+                    text: reader.ui.words("Listen", "Nghe đọc")
+                    highlighted: true
+                    onClicked: listenPanel.open()
                 }
                 LButton {
                     objectName: "pageBookmarkButton"
                     text: reader.library.pageBookmarked ? reader.ui.words("Bookmarked", "Đã đánh dấu") : reader.ui.words("Bookmark", "Đánh dấu")
                     checkable: true
                     checked: reader.library.pageBookmarked
+                    highlighted: checked
                     onClicked: reader.library.toggleBookmark()
                 }
                 LButton {
-                    objectName: "readAloudButton"
-                    text: reader.ui.words("Listen", "Nghe đọc")
-                    onClicked: listenPanel.open()
-                }
-                LButton {
-                    objectName: "readerToolsToggle"
-                    text: reader.ui.words("Tools", "Công cụ")
-                    checkable: true
-                    checked: reader.toolsExpanded
-                    onClicked: reader.toolsExpanded = checked
+                    text: reader.ui.words("Note", "Ghi chú")
+                    visible: !reader.ui.compact || reader.toolsExpanded
+                    onClicked: reader.noteRequested()
                 }
                 LButton {
                     text: reader.ui.words("Find", "Tìm")
@@ -123,6 +112,21 @@ ColumnLayout {
                         if (reader.searchExpanded)
                             Qt.callLater(() => search.forceActiveFocus());
                     }
+                }
+                LButton {
+                    objectName: "focusReadingButton"
+                    text: reader.ui.words("Focus", "Tập trung")
+                    checkable: true
+                    checked: reader.ui.focusReading
+                    highlighted: checked
+                    onClicked: reader.ui.focusReading = checked
+                }
+                LButton {
+                    objectName: "readerToolsToggle"
+                    text: reader.ui.words("Tools", "Công cụ") + (checked ? " ▲" : " ▼")
+                    checkable: true
+                    checked: reader.toolsExpanded
+                    onClicked: reader.toolsExpanded = checked
                 }
             }
             Flow {
@@ -139,6 +143,7 @@ ColumnLayout {
                     text: reader.ui.words("Select text", "Chọn chữ")
                     checkable: true
                     checked: highlights.selecting
+                    highlighted: checked
                     onClicked: {
                         highlights.selecting = checked;
                         highlights.clear();
@@ -152,6 +157,44 @@ ColumnLayout {
                 LButton {
                     text: reader.ui.words("Highlights", "Đã tô sáng") + " (" + reader.library.pageHighlights.length + ")"
                     onClicked: savedDialog.open()
+                }
+                Row {
+                    spacing: 6
+                    LButton {
+                        text: "−"
+                        width: 44
+                        implicitWidth: 44
+                        implicitHeight: 44
+                        Accessible.name: reader.ui.words("Zoom out", "Thu nhỏ")
+                        onClicked: reader.ui.zoom = Math.max(.5, reader.ui.zoom - .25)
+                    }
+                    LButton {
+                        text: Math.round(reader.ui.zoom * 100) + "%"
+                        width: 80
+                        implicitWidth: 80
+                        implicitHeight: 44
+                        Accessible.name: reader.ui.words("Reset zoom for the selected fit mode", "Đặt lại phóng to theo chế độ vừa trang")
+                        onClicked: reader.ui.zoom = 1
+                    }
+                    LButton {
+                        text: "+"
+                        width: 44
+                        implicitWidth: 44
+                        implicitHeight: 44
+                        Accessible.name: reader.ui.words("Zoom in", "Phóng to")
+                        onClicked: reader.ui.zoom = Math.min(3, reader.ui.zoom + .25)
+                    }
+                }
+                LCombo {
+                    objectName: "pageFitSelector"
+                    implicitWidth: 160
+                    model: reader.ui.vi ? ["Vừa trang", "Vừa ngang"] : ["Whole page", "Page width"]
+                    currentIndex: reader.ui.readerFit === "page" ? 0 : 1
+                    onActivated: {
+                        reader.ui.setReaderFit(currentIndex === 0 ? "page" : "width");
+                        reader.ui.zoom = 1;
+                    }
+                    Accessible.name: reader.ui.words("Page fitting mode", "Chế độ vừa trang")
                 }
             }
         }
@@ -258,7 +301,7 @@ ColumnLayout {
         controller: reader.ui.speechController
     }
     LLabel {
-        text: reader.ui.words("PDF page ", "Trang PDF ") + (reader.library.pageNumber + 1) + " / " + reader.library.pageCount + "  ·  " + reader.ui.words("Original PDF · saved automatically", "PDF gốc · tự động lưu vị trí đọc")
+        text: reader.ui.words("Original PDF · your place is saved automatically", "PDF gốc · vị trí đọc được lưu tự động")
         color: reader.ui.muted
         font.pixelSize: 11
         wrapMode: Text.Wrap
@@ -274,6 +317,7 @@ ColumnLayout {
     Connections {
         target: reader.library
         function onPageChanged() {
+            pageSelector.sync();
             listenPanel.cancel();
             navigator.close();
             if (viewport.contentItem)
@@ -310,12 +354,12 @@ ColumnLayout {
     }
     Shortcut {
         sequence: "Right"
-        enabled: reader.visible && !search.activeFocus && !pageSelector.activeFocus && !pageSelector.contentItem.activeFocus && !reader.annotationDialogOpen
+        enabled: reader.visible && !search.activeFocus && !pageSelector.activeFocus && !reader.annotationDialogOpen
         onActivated: reader.library.pageNumber++
     }
     Shortcut {
         sequence: "Left"
-        enabled: reader.visible && !search.activeFocus && !pageSelector.activeFocus && !pageSelector.contentItem.activeFocus && !reader.annotationDialogOpen
+        enabled: reader.visible && !search.activeFocus && !pageSelector.activeFocus && !reader.annotationDialogOpen
         onActivated: reader.library.pageNumber--
     }
     LDialog {

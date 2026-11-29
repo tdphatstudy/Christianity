@@ -33,6 +33,9 @@ QString cleanSpeechText(const QString &source)
     text.replace("\n\n\n", "\n\n");
     text.remove(QRegularExpression("https?://\\S+", QRegularExpression::CaseInsensitiveOption));
     text.remove(QRegularExpression("\\[(?:[0-9]{1,3}|[a-z])\\]"));
+    // Verse numbers printed against the first word ("16Vì") are not part of the sentence.
+    text.remove(QRegularExpression(
+        QStringLiteral("(?<![\\p{L}\\p{N}.,:])[0-9]{1,3}(?=[“\"‘]?\\p{Lu}\\p{Ll})")));
     text.replace(QRegularExpression("(?<=\\p{L})-\\s*\\n\\s*(?=\\p{Ll})"), "");
     QStringList lines;
     for (const auto &line : text.split('\n'))

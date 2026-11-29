@@ -4,6 +4,8 @@ import QtQuick.Layouts
 
 Button {
     id: control
+    // Navigation and lists read better when labels share one left edge.
+    property bool leading: false
     implicitHeight: 42
     implicitWidth: Math.max(90, contentItem.implicitWidth + 32)
     leftPadding: 16
@@ -22,7 +24,7 @@ Button {
             text: control.text
             font: control.font
             color: !control.enabled ? control.palette.placeholderText : control.highlighted ? "#ffffff" : control.palette.buttonText
-            horizontalAlignment: Text.AlignHCenter
+            horizontalAlignment: control.leading ? Text.AlignLeft : Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             Layout.fillWidth: true

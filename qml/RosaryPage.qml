@@ -6,14 +6,46 @@ ColumnLayout {
     id: page
     required property var ui
     required property var controller
+    required property var speech
     readonly property var step: {
         controller.position;
         controller.selectedSet;
         return controller.current(ui.language);
     }
+    // Read-along says the shown prayer, then moves to the next one.
+    property bool listening: false
     property bool showMysteries: false
     property bool showSources: false
     spacing: 12
+    function speakStep() {
+        if (!listening || !visible)
+            return;
+        const now = controller.current(ui.language);
+        if (!now.spoken) {
+            stopListening();
+            return;
+        }
+        speech.prepareLanguage(now.textLanguage);
+        if (!speech.continueWith(now.spoken)) {
+            listening = false;
+            return;
+        }
+        const following = controller.upcoming(ui.language);
+        if (following.spoken && following.textLanguage === now.textLanguage)
+            speech.setUpcoming(following.spoken);
+    }
+    function startListening() {
+        listening = true;
+        speakStep();
+    }
+    function stopListening() {
+        if (!listening)
+            return;
+        listening = false;
+        speech.stop();
+    }
+    onVisibleChanged: if (!visible)
+        stopListening()
     function reveal(item) {
         if (!item || !readingScroll.contentItem || !readingScroll.contentItem.contentItem)
             return;
@@ -36,6 +68,29 @@ ColumnLayout {
         function onChanged() {
             if (readingScroll.contentItem)
                 readingScroll.contentItem.contentY = 0;
+            if (page.listening)
+                Qt.callLater(page.speakStep);
+        }
+    }
+    Connections {
+        target: page.speech
+        function onFinished() {
+            if (!page.listening)
+                return;
+            if (page.controller.complete)
+                page.listening = false;
+            else
+                Qt.callLater(function () {
+                    if (page.listening)
+                        page.controller.advance();
+                });
+        }
+        function onTimedOut() {
+            page.listening = false;
+        }
+        function onChanged() {
+            if (page.listening && page.speech.error.length > 0)
+                page.listening = false;
         }
     }
     Connections {
@@ -70,6 +125,7 @@ ColumnLayout {
                 objectName: "confirmRosaryRestart"
                 text: page.ui.words("Begin again", "Bắt đầu lại")
                 onClicked: {
+                    page.stopListening();
                     page.controller.restart();
                     restartDialog.close();
                 }
@@ -79,11 +135,11 @@ ColumnLayout {
     GlassPanel {
         Layout.fillWidth: true
         dark: page.ui.storeDark
-        implicitHeight: introduction.implicitHeight + 32
+        implicitHeight: introduction.implicitHeight + 28
         ColumnLayout {
             id: introduction
             anchors.fill: parent
-            anchors.margins: 16
+            anchors.margins: 14
             spacing: 8
             LCombo {
                 id: setPicker
@@ -108,17 +164,32 @@ ColumnLayout {
                 Accessible.name: page.ui.words("Mystery set", "Nhóm mầu nhiệm")
                 onActivated: page.controller.selectSet(currentValue)
             }
-            LLabel {
-                objectName: "rosaryProgressLabel"
-                text: page.controller.complete ? page.ui.words("Five decades completed", "Đã đi hết năm chục kinh") : page.step.decade >= 0 ? page.ui.words("DECADE ", "CHỤC KINH ") + (page.step.decade + 1) + " / 5" : page.controller.position < 7 ? page.ui.words("OPENING", "MỞ ĐẦU") : page.ui.words("CLOSING", "KẾT THÚC")
-                color: page.ui.accent
-                font.bold: true
-                wrapMode: Text.Wrap
+            RowLayout {
                 Layout.fillWidth: true
+                spacing: 12
+                LLabel {
+                    objectName: "rosaryProgressLabel"
+                    text: page.controller.complete ? page.ui.words("Five decades completed", "Đã đi hết năm chục kinh") : page.step.decade >= 0 ? page.ui.words("DECADE ", "CHỤC KINH ") + (page.step.decade + 1) + " / 5" : page.controller.position < 7 ? page.ui.words("OPENING", "MỞ ĐẦU") : page.ui.words("CLOSING", "KẾT THÚC")
+                    color: page.ui.accent
+                    font.bold: true
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 5
+                    radius: 3
+                    color: page.ui.storeDark ? "#3a4c60" : "#dce4ed"
+                    Accessible.ignored: true
+                    Rectangle {
+                        height: parent.height
+                        width: parent.width * Math.min(1, page.controller.position / 74)
+                        radius: 3
+                        color: page.ui.accent
+                    }
+                }
             }
             Flow {
                 Layout.fillWidth: true
-                spacing: 10
+                spacing: 8
                 LButton {
                     objectName: "rosaryPrevious"
                     text: page.ui.words("Back", "Trước")
@@ -133,12 +204,28 @@ ColumnLayout {
                     onClicked: page.controller.advance()
                 }
                 LButton {
+                    objectName: "rosaryListen"
+                    text: page.listening ? page.ui.words("Stop voice", "Dừng đọc") : page.ui.words("Pray with voice", "Đọc cùng tôi")
+                    checkable: true
+                    checked: page.listening
+                    highlighted: page.listening
+                    enabled: !page.controller.error
+                    onClicked: page.listening ? page.stopListening() : page.startListening()
+                }
+                LButton {
                     objectName: "rosaryRestart"
-                    text: page.ui.words("Begin again…", "Bắt đầu lại…")
+                    text: page.ui.words("Restart…", "Làm lại…")
                     flat: true
                     enabled: page.controller.position > 0 && !page.controller.error
                     onClicked: restartDialog.open()
                 }
+            }
+            LLabel {
+                visible: text.length > 0
+                text: page.speech.error.length > 0 ? page.speech.error : page.listening && page.speech.preparing ? page.ui.words("Preparing voice…", "Đang chuẩn bị giọng đọc…") : ""
+                color: page.ui.muted
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
             }
         }
     }
@@ -205,7 +292,7 @@ ColumnLayout {
                         }
                     }
                     LLabel {
-                        visible: !!page.step.body
+                        visible: !!page.step.body && page.step.textLanguage === "en"
                         text: page.ui.words("ENGLISH · HISTORICAL PRAYER TEXT", "TIẾNG ANH · BẢN KINH LỊCH SỬ")
                         color: page.ui.accent
                         font.pixelSize: 11
@@ -215,10 +302,21 @@ ColumnLayout {
                     LLabel {
                         objectName: "rosaryPrayerText"
                         text: page.step.body || ""
+                        visible: text.length > 0
                         color: page.ui.ink
                         font.family: "Georgia"
                         font.pixelSize: Math.max(21, page.ui.font.pixelSize + 5)
                         lineHeight: 1.45
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                    LLabel {
+                        visible: !!page.step.optional
+                        text: "Lời nguyện thêm, tùy cộng đoàn:\n" + (page.step.optional || "")
+                        color: page.ui.ink
+                        font.family: "Georgia"
+                        font.pixelSize: Math.max(18, page.ui.font.pixelSize + 2)
+                        lineHeight: 1.35
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
@@ -244,7 +342,8 @@ ColumnLayout {
                     }
                     LButton {
                         objectName: "rosarySourceBook"
-                        visible: !!page.step.pdfPage
+                        // The 1888 book is the source of the English wording only.
+                        visible: !!page.step.pdfPage && page.step.textLanguage === "en"
                         text: page.ui.words("Read in the source book", "Xem trong sách nguồn")
                         onClicked: page.ui.openRosarySource(page.step.pdfPage)
                     }
@@ -266,6 +365,7 @@ ColumnLayout {
                         required property var modelData
                         required property int index
                         Layout.fillWidth: true
+                        leading: true
                         text: (index + 1) + ". " + modelData.title
                         Accessible.name: text
                         highlighted: page.step.decade === index
@@ -302,7 +402,7 @@ ColumnLayout {
                         onClicked: page.controller.selectSet(page.controller.suggestion())
                     }
                     LLabel {
-                        text: page.ui.words("Traditional English prayers are transcribed from A Manual of Prayers (1888), PDF pages 45–48 and 91–92. This historical wording is public domain in the United States per the source record; rights elsewhere need local review. Guidance and reflection prompts are Lumen editorial text. No approved Vietnamese prayer translation is bundled in this guide yet. You may pray using your own community's wording.", "Bản kinh tiếng Anh được chép từ A Manual of Prayers (1888), trang PDF 45–48 và 91–92. Theo nguồn, bản lịch sử này thuộc phạm vi công cộng tại Hoa Kỳ; nơi khác cần kiểm tra quyền địa phương. Hướng dẫn và gợi ý suy niệm do Lumen biên soạn. Hướng dẫn này chưa kèm bản dịch kinh tiếng Việt đã được duyệt. Bạn có thể đọc theo bản kinh của cộng đoàn mình.")
+                        text: page.ui.words("Traditional English prayers are transcribed from A Manual of Prayers (1888), PDF pages 45–48 and 91–92. This historical wording is public domain in the United States per the source record; rights elsewhere need local review. Guidance and reflection prompts are Lumen editorial text.", "Lời kinh tiếng Việt là bản kinh truyền thống, chép từ trang “Kinh đọc thường ngày” của Cộng đoàn Công giáo Việt Nam tại Sydney, và đang chờ người có thẩm quyền mục vụ duyệt. Mỗi giáo phận, cộng đoàn có thể đọc khác đôi chữ. Hướng dẫn và gợi ý suy niệm do Lumen biên soạn.")
                         color: page.ui.muted
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
@@ -312,6 +412,11 @@ ColumnLayout {
                         color: page.ui.muted
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
+                    }
+                    LButton {
+                        visible: page.ui.vi
+                        text: "Nguồn lời kinh tiếng Việt"
+                        onClicked: page.ui.openWebSource("http://www.vietcatholicsydney.net/kinhdocthuongngay.php")
                     }
                     LButton {
                         text: page.ui.words("USCCB · how to pray", "USCCB · hướng dẫn")
